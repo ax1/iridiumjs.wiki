@@ -39,6 +39,8 @@ This Javascript library is strongly oriented to these concepts:
 insert into your html page the javascript file, this js code relies on jquery so you should import it as well.
 
 ```html
+
+
 <script src="https://code.jquery.com/jquery-2.1.4.js"></script>
 <script src="iridium/iridium.js"></script>
 ```
