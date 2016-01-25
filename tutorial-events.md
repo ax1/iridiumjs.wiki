@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)
 
 # Events. Interact with the server
 
@@ -17,8 +17,7 @@ Depending on your skills and your preferences:
 
 This library already performs some standard events built-in, so there is no need to type custom code to manage the data in the template.
 
-```
-#!html
+```html
 
 
 <div data-model="details">
@@ -35,8 +34,7 @@ Sometimes, a custom method must be performed. If the operation to be executed do
 Example:
 
 
-```
-#!html
+```html
 
 
 <!-- update a custom object-->
@@ -61,8 +59,7 @@ Example:
 The iridium library can be used as a standard library so you can type javascript code without restrictions to perform any operation.
 
 
-```
-#!html
+```html
 
 
  <!-- custom function to update another data by using iridium -->
@@ -89,8 +86,7 @@ The iridium library can be used as a standard library so you can type javascript
 But, what happens if we want to update favorites directly in the server?. Let's change the example a little bit.
 
 
-```
-#!javascript
+```javascript
 
 
   //--update in the view and in the server --//
@@ -105,8 +101,7 @@ But, what happens if we want to update favorites directly in the server?. Let's 
 
    A last step, wait to the server response
 
-```
-#!javascript
+```javascript
 
 
    <!-- update in the view and in the server, wait for response -->
@@ -134,8 +129,7 @@ After updating, if the response of the server is ok, the functAfterOK is execute
 Before deleting, a double-check method is executed.
 
 
-```
-#!html
+```html
 
 
 <div data-model="car21" data-provider="services/cars/21">
@@ -153,8 +147,7 @@ Before deleting, a double-check method is executed.
 All the javascript functions are added when configuring the controller. For each REST operation, you can implement the ok method, the error method or neither of them (undefined)
 
 
-```
-#!html
+```html
 
 
 <div data-model="car21" data-provider="services/cars/21">
@@ -183,4 +176,4 @@ All the javascript functions are added when configuring the controller. For each
 </script>
 ```
 
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)

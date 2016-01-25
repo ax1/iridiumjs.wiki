@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)
 
 # Load HTML dynamically. Routing.
 
@@ -15,8 +15,7 @@ By loading html/js parts instead of full pages, the development process is much 
 
 When using plain HTML on a link, a lot of stuff is downloaded, and the browser page is refreshed. This is not the best option in terms of performance (heavy load) and user experience (page refreshed or new tab).
 
-```
-#!html
+```html
 
 <!-- NORMAL HTML, when clicked, details.html will be loaded,
  BUT this page should have a <head>, <body>, navigation bars, footer,etc...-->
@@ -24,8 +23,7 @@ When using plain HTML on a link, a lot of stuff is downloaded, and the browser p
 ```
 You can create a smaller (and easier to maintain) details page, containing just what you want to render (see templates later), and then, when clicking on the link tag, the minipage will be loaded silently into your browser,and then displayed. The HTML syntax is the same, but typing '#/' before the page to be loaded. Note that href="#/...", this way, the html anchors can also be used (href="#details" would focus to `<div id="details"></div>`)
 
-```
-#!html
+```html
 
 <!-- ENHANCED HTML, when clicked, an smaller details.html will be loaded in background while
  the full page is not refreshed (the page is loaded into the default container (id="data-container)"--->
@@ -39,8 +37,7 @@ You can create a smaller (and easier to maintain) details page, containing just 
 
 We want to load page "details" (a dynamic server page, not just html page), into a div container in our page.The  data-target property is optional, but if the name of the target is different than the href, it is mandatory. Our initial HTML page would be:
 
-```
-#!html
+```html
 
 <!--before clicking on details target #main is empty-->
 <a href="#/details" data-target="#main">details</a>
@@ -49,8 +46,7 @@ We want to load page "details" (a dynamic server page, not just html page), into
 once the link is clicked, the details page content is loaded into the #main container. This is a CSS selector indicating that the container is the id="main", any css selector can be used to target the container (examples: "main>div", ".main", etc)
 
 
-```
-#!html
+```html
 <!-- after clicked on link, #main is filled with the content in details page-->
 <a href="#/details"  data-target="#main">details</a>
 
@@ -64,8 +60,7 @@ once the link is clicked, the details page content is loaded into the #main cont
 
 Sometimes, when a page call must load several subpages in the same call, an ad-hoc **router** is executed. The router can load either a single page or a set of several pages, just with the same identifier. The router can even execute javascript code before loading the pages (to execute code after the pages are loaded, you can write javascript code inside that pages). If no router is configured, the default routing process is executed (that is, if "#/details" is called, the "details" page is requested to the server).
 
-```
-#!html
+```html
 
 <!--when clicking, the "details" router is called-->
 <a href="#/details">details</a>
@@ -98,8 +93,7 @@ Example 1:
 
 A simple routing.
 
-```
-#!html
+```html
 
 
 <a href="#/details.html?user=1123">details</a>
@@ -110,8 +104,7 @@ Example 2:
 
 Using dynamically loaded parameters.
 
-```
-#!html
+```html
 
 
 <a href="#/details.html?user={{id}}">details</a>
@@ -123,8 +116,7 @@ Example 3:
 
 Using a customized router.
 
-```
-#!html
+```html
 
 
 <a href="#/details.html?user=1123">details</a>
@@ -137,4 +129,4 @@ Using a customized router.
 
 
 
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)

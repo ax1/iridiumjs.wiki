@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)
 
 
 # TIPS & TRICKS
@@ -15,9 +15,7 @@ When the library is loaded, there are some javascript objects referencing to the
 
 If you prefer to use your **own library name** , assign a new object to one of these library names, after the <script src="iridium.js"> tag.
 
-```
-#!html
-
+```html
 <html>
     <head>
         <script src="iridium.js"></script>
@@ -34,9 +32,7 @@ If you are used to tag jsp <%=%>, php <?=?>, or whatever <^^>, you can also repl
 
 Just create `iridiumStartTag='<?'`; and `iridiumEndTag='?>'`; variables before loading the library.
 
-```
-#!html
-
+```html
 <script>
   var iridiumStartTag="<%=";
   var iridiumEndTag="%>";
@@ -57,8 +53,7 @@ A default log layer is provided with the library. You can replace it by using yo
 When a controller is configured, a server URL must be provided. This URL can be an static URL or it can be figured out only in real time. It is really easy to configure dynamic URLS, and there are several ways to achieve a dynamic url.
 
 
-```
-#!javascript
+```javascript
 //static: an static addr
 ir.controller('my-data').configure('services/data/5801');
 
@@ -72,4 +67,4 @@ var user=ir.getQueryString();
 ir.controller('my-data').configure('services/data/'+user);
 ```
 
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)

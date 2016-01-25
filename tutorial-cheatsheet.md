@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)
 
 
 # CHEAT SHEET
@@ -6,9 +6,7 @@
 ## Use iridium ##
 
 
-```
-#!html
-
+```html
 <script src="http://code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="iridium/iridium.js"></script>
 <script>
@@ -21,8 +19,7 @@
 ## Routing-navigation ##
 
 
-```
-#!html
+```html
 
 <a href="#/details.html?id=33" >open item 33</a>
 <div id=details></div>
@@ -34,9 +31,7 @@
 ### when model is an object with properties: ###
 
 
-```
-#!html
-
+```html
 <div data-model="details-{{querystring.id}}" data-provider="services/details/{{querystring.id}}">
      <p>name: <span>{{name}}</span></p>
      <p>phone number: <span>{{phone}}</span></p>
@@ -48,9 +43,7 @@
 ### when model is a list: ###
 
 
-```
-#!html
-
+```html
 <div data-model="users" data-provider="services/users">
      <li>
         <ul>{{0}}</ul>
@@ -62,8 +55,7 @@
 ### when model is a list of objects: ###
 
 
-```
-#!html
+```html
 
 <div data-model="users" data-provider="services/users">
      <li>
@@ -78,8 +70,7 @@
 ### configure from javascript  ###
 
 
-```
-#!html
+```html
 
 <script>
     ir.controller("details").configure(url);
@@ -91,9 +82,7 @@
 
 ### configure from html  ###
 
-```
-#!html
-
+```html
 
 <div data-model="users" data-provider="services/users">
     <button onclick="{{update()}}">save</button>
@@ -101,4 +90,4 @@
 </div>
 ```
 
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)

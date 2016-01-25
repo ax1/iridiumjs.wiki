@@ -13,8 +13,7 @@ The container css selector to load html into. The destination of an *<a href>*. 
 ### Examples:
 
 
-```
-#!html
+```html
 
 
 <!--Load data into "cars" container (convention)-->
@@ -25,8 +24,7 @@ The container css selector to load html into. The destination of an *<a href>*. 
 <div id="cars"></div>
 ```
 
-```
-#!html
+```html
 
 
 <!--Load data into "vehicles" container (configuration)-->
@@ -38,8 +36,7 @@ The container css selector to load html into. The destination of an *<a href>*. 
 ```
 
 
-```
-#!html
+```html
 
 
 <!--Open the requested page in a new tab or window-->

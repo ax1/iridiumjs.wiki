@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)
 
 
 # Model-View-Controller. Display, get, save data.
@@ -34,8 +34,7 @@ Any HTML page can contains none, one or several models-views-controllers.
 The server contains data, that you want to load into an HTML page. This data can be stored as XML, JSON, plain text, etc. The server has to send that data into JSON format, typically after a REST call. Once the JSON is parsed as javascript object, this object becomes the model.
 
 
-```
-#!javascript
+```javascript
 
 // model 'details' (object)
 var details={
@@ -63,9 +62,7 @@ var relatedItems=[
 We have typed the following templates, the variables inside "{{}}" belongs to fields in their related models. Please note the **'data-model' attribute**. This name is the same for the model, the controller and the template. A translation function t(key) is also provided to demonstrate that the template can contain not only data from the model but also execute some functions.
 
 
-```
-#!html
-
+```html
 
 <div data-model='details'>
     <div>{t('name')}<span>{{name}}</span></div>
@@ -96,8 +93,7 @@ The data to be painted will be retrieved by calling a URL in the server. Two opt
 
 Just add `data-provider` property to the template definition. data-provider can be a fixed url or a dynamic url (by using {{}} )
 
-```
-#!html
+```html
 
 <div data-model='details' data-provider='cars/3327'></div>
 <div data-model='relatedItems' data-provider='cars/{{details:id}}/related'></div>
@@ -109,8 +105,7 @@ Just add `data-provider` property to the template definition. data-provider can 
  We will use the **controller** object, to configure that URL. Once the controller is configured, the template is filled with real content (the view). Before the controller is configured, you can execute any javascript code (to create a custom url , to display that a huge amount of data is about to be loaded, etc), and then, call the configure() method.
 
 
-```
-#!javascript
+```javascript
 
 //configure controller for details
 ir.controller('details').configure('cars/3327');
@@ -120,8 +115,7 @@ ir.controller('relatedItems').configure('cars/3327/related');
 
 Instead of **using a URL** for retrieving data from the server, you **can also use a javascript object** for configuration. This feature is quite useful when developing the template and want to try some tests, when the server URL is not ready yet, or when  you want to synchronize a javascript object with your html (for animating the view, for updating content when the user is clicking on a counter, etc).
 
-```
-#!javascript
+```javascript
 myDetails={}; myDetails.name='john'; myDetails.age=21;
 //configure controller for details
 ir.controller('details').configure(myDetails);
@@ -133,8 +127,7 @@ ir.controller('details').configure(myDetails);
 The controller contains 4 REST methods to be called to the server: create(), read(), update and delete().
 Call the methods the same way as getting data, by using the {{}} notation.
 
-```
-#!html
+```html
 
 
 <div data-model="details">
@@ -145,4 +138,4 @@ Call the methods the same way as getting data, by using the {{}} notation.
 ```
 
 
-[go to main page](../Home) | [go to reference](../reference/ir)
+[go to main page](../Home) | [go to reference](../reference-index)

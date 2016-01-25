@@ -12,9 +12,7 @@ Data-model can be dynamically configured when loading the template by using {{}}
 
 ### Examples:
 
-```
-#!html
-
+```html
 
 <!-- bind template to car model (cars={vendor:"kia",model:"nadal", photo:"res/kia.jpg"}) -->
 <div data-model="car">
@@ -24,9 +22,7 @@ Data-model can be dynamically configured when loading the template by using {{}}
 </div>
 ```
 
-```
-#!html
-
+```html
 
 <!-- bind template to car model,and get data from cars model AND external owner model -->
 <div data-model="car">
@@ -36,9 +32,7 @@ Data-model can be dynamically configured when loading the template by using {{}}
 </div>
 ```
 
-```
-#!html
-
+```html
 
 <!-- bind template to car model, but taking the name from the queryString -->
 <div data-model="car-{{queryString:carID}}">

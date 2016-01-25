@@ -30,8 +30,7 @@ This notation can be inserted inside the html and in the tags properties as well
  ### Examples:
 
 
- ```
- #!html
+ ```html
 
 
  <!-- items/cars returns a list of cars in json format -->
@@ -43,8 +42,7 @@ This notation can be inserted inside the html and in the tags properties as well
 ```
 
 
-```
-#!html
+```html
 
 
 <!-- items/cars/[model] returns one car, we could take the model from the querystring of the page  -->
@@ -57,8 +55,7 @@ This notation can be inserted inside the html and in the tags properties as well
 </div>
 ```
 
-```
-#!html
+```html
 
 
 <!--perform a custom method AFTER update in server is ok, or error  -->

@@ -13,8 +13,7 @@ Also, when opening a new page, we have just the url, so no container is explicit
 
 ### Examples:
 
-```
-#!html
+```html
 
 <!--set the default container -->
 <section data-container></section>
@@ -33,8 +32,7 @@ Also, when opening a new page, we have just the url, so no container is explicit
 
 Another example (when opening an url)
 
-```
-#!script
+```javascript
 
 
 // this url will load first the http://myserver.com/myapp/ page,

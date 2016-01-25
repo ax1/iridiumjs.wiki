@@ -19,9 +19,7 @@ Important: if you prefer to configure controller by using javascript instead of 
 ### Examples:
 
 
-```
-#!html
-
+```html
 
 <!-- items/cars returns a list of cars in json format -->
 <!-- GET items/cars='[{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}]' -->
@@ -33,8 +31,7 @@ Important: if you prefer to configure controller by using javascript instead of 
 ```
 
 
-```
-#!html
+```html
 
 
 <!-- items/cars/[model] returns one car, we could take the model from the querystring of the page  -->
@@ -45,8 +42,7 @@ Important: if you prefer to configure controller by using javascript instead of 
 ```
 
 
-```
-#!html
+```html
 
 
 <!-- If we don't have developed the service yet, we can simulate by creating a file with json content  -->

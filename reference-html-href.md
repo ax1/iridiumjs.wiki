@@ -16,9 +16,7 @@ Depending on the URL, this property has different results:
 
 ### Examples:
 
-```
-#!html
-
+```html
 <!-- load page into tag <section class="toy"> -->
 <a href='#/toys/toy.php' data-target='section.toy'>load toy</a>
 <!-- load page into (default) tag <??? id="toy"> , no data-target is required -->
@@ -27,8 +25,7 @@ Depending on the URL, this property has different results:
 
 
 
-```
-#!html
+```html
 
 <!-- load page with querystring params -->
 <a href='#/toys/toy.php?item=2244' data-target='section.toy'>load toy</a>
@@ -38,8 +35,7 @@ Depending on the URL, this property has different results:
 
 
 
-```
-#!html
+```html
 
 
 <!-- Use custom data from the page (see {{}}) notation -->

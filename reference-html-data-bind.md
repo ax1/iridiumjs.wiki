@@ -9,9 +9,7 @@ It marks the value (in the model) to be updated when an html input, select, or a
 When developing your application, create an input with the property userName, taken from the model.
 
 
-```
-#!html
-
+```html
 
 <div data-model="user-details">
     <input name="fullname" value="{{userName}}"></input>
@@ -24,9 +22,7 @@ When the application is running, the input tag is synchronized with the model, s
 
 
 
-```
-#!html
-
+```html
 
 <div data-model="user-details">
     <input name="fullname" value="mark nakamoto" data-bind="userName"></input>
