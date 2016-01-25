@@ -1,4 +1,4 @@
-[go to reference](reference/ir)
+[go to reference](ir)
 
 # **IRIDIUM.JS** #
 
