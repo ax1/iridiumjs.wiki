@@ -1,0 +1,61 @@
+# data-provider
+
+The **url of the service** (typically a REST service) to perform CRUD (create read update delete) operations. This is also the url to configure the controller.
+
+This parameter is always related to data-model and it must be set in the same tag as the data-model property.
+
+This parameter is optional, since the controller can be configured by using javascript (no need for data-provider), or by using html (data-provider is mandatory).
+
+Data-provider should be a relative url address, the result of a GET request to this address should be in json format.
+
+Data-model can be dynamically configured when loading the template by using {{}} notation.
+
+Important: if you prefer to configure controller by using javascript instead of html, use the `ir.controller("name").configure(url)` method.
+
+### Syntax:
+
+<tagName data-model="cars" **data-provider="items/cars"**...></tagname> where tag name is any available html tag.
+
+### Examples:
+
+
+```
+#!html
+
+
+<!-- items/cars returns a list of cars in json format -->
+<!-- GET items/cars='[{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}]' -->
+<div data-model="cars" data-provider="items/cars">
+  <p>{{0.vendor}} {{0.model}}</p>
+</div>
+
+
+```
+
+
+```
+#!html
+
+
+<!-- items/cars/[model] returns one car, we could take the model from the querystring of the page  -->
+<!-- GET items/cars/M3='{"vendor":"bmw","model":"M3"}' and page location="http://example/#/carDetails?M3"-->
+<div data-model="car{{queryString}}" data-provider="items/cars/{{queryString}}">
+  <p>{{vendor}} {{model}}</p>
+</div>
+```
+
+
+```
+#!html
+
+
+<!-- If we don't have developed the service yet, we can simulate by creating a file with json content  -->
+
+<!-- file "http://example/tests/M3"-->
+{"vendor":"bmw","model":"M3"}
+
+<!-- file "http://example"-->
+<div data-model="car-test" data-provider="tests/M3">
+  <p>{{vendor}} {{model}}</p>
+</div>
+```

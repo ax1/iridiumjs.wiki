@@ -1,0 +1,186 @@
+[go to main page](../Home) | [go to reference](../reference/ir)
+
+# Events. Interact with the server
+
+In this chapter you will learn:
+
+* use the built-in methods to perform operations easily.
+* how to extend the iridium behavior with your custom functionality.
+
+Depending on your skills and your preferences:
+
+* for a first, quick design, just use the built-in methods in the `ir` object.
+* if your skills are limited, you'd prefer to type normal functions and then use ir.methods.
+* if you like to type html, best is to add your method calls inside the template.
+* if you like to separate presentation from functionality, you probably add the custom functions when configuring the controller.
+
+
+This library already performs some standard events built-in, so there is no need to type custom code to manage the data in the template.
+
+```
+#!html
+
+
+<div data-model="details">
+    <div><input name="name" value="{{name}}"</span></div>
+    <div><button onclick="{{update()}}">save</button></div>
+    <div><button onclick="{{delete()}}">delete</button></div>
+</div>
+```
+
+
+Sometimes, a custom method must be performed. If the operation to be executed doesn't need to wait for a response from the server, you can write your own javascript functions the same as if you were not using iridium.
+
+
+Example:
+
+
+```
+#!html
+
+
+<!-- update a custom object-->
+ <div data-model="cars" data-provider="services/cars">
+    <div>
+      <div onclick="addToFavorites(event)">0.name</div>
+    </div>
+ </div>
+ <script>
+ var favorites={};
+ function addToFavorites(event){
+   var favorite=event.target.innerHTML
+    if (favorites[favorite]){
+      favorites[favorite]=1;
+    }else{
+      favorites[favorite]=favorites[favorite]+1;
+    }
+  }
+ </script>
+```
+
+The iridium library can be used as a standard library so you can type javascript code without restrictions to perform any operation.
+
+
+```
+#!html
+
+
+ <!-- custom function to update another data by using iridium -->
+  <div data-model="cars" data-provider="services/cars">
+     <div>
+       <div onclick="addToFavorites({{0.name}})">0.name</div>
+       <div onclick="addToFavoritesEasy(event)">0.name</div>
+     </div>
+  </div>
+  <script>
+  function addToFavorites(name){
+    //update the model favorites, iridium will update that view
+    var favorites=ir.model("favorites");
+    favorites.set(name, favorites.get(name)+1);
+   }
+   function addToFavoritesEasy(name){
+    //this method is only to show that normal javascript event handling is allowed
+    var name= event.targer.innerHTML;
+    addToFavorites(name);
+   }
+  </script>
+```
+
+But, what happens if we want to update favorites directly in the server?. Let's change the example a little bit.
+
+
+```
+#!javascript
+
+
+  //--update in the view and in the server --//
+   function addToFavorites(name){
+     //update the model favorites, iridium will update that view
+     var favorites=ir.model("favorites").model;
+     favorites.set(name, favorites.get(name)+1);
+     //now update favorites in the server
+     ir.controller("favorites").update();
+    }
+```
+
+   A last step, wait to the server response
+
+```
+#!javascript
+
+
+   <!-- update in the view and in the server, wait for response -->
+    function addToFavorites(name){
+      //update the model favorites, iridium will update that view
+      var favorites=ir.controller("favorites").model;
+      favorites.set(name, favorites.get(name)+1);
+      //now update favorites in the server
+      ir.controller("favorites").update().then(
+       function(){alert("updated");},
+       function(){alert("server could not update favorites");}
+      );
+     }
+```
+
+The latter example demonstrates that iridium operations with the server return javascript ** [promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)**, so we can add our functionality after the operation was success or error.
+
+While the above examples are ok for a quick design, the cleanest way to implement custom methods is by configuring the controller. There are two flavors, the html flavor and the javascript flavor. People who like html tagging will prefer the first one while the javascript guys will use the second one.
+
+
+## Configuring events: the html way
+
+In this example, we configure the controller address (data-provider) and the events in the html.
+After updating, if the response of the server is ok, the functAfterOK is executed, but if server answers error, the second function is executed.
+Before deleting, a double-check method is executed.
+
+
+```
+#!html
+
+
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{update()}}.then(funcAfterOK, funcAfterError)">save</button>
+    <button onclick="if(checkBefore()){{delete()}}">delete</button>
+  </p>
+</div>
+```
+
+
+## Configuring events: the javascript way
+
+All the javascript functions are added when configuring the controller. For each REST operation, you can implement the ok method, the error method or neither of them (undefined)
+
+
+```
+#!html
+
+
+<div data-model="car21" data-provider="services/cars/21">
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{update()}}">save</button>
+    <button onclick="if(checkBefore()){{delete()}}">delete</button>
+  </p>
+</div>
+
+<script>
+    ir.controller(),configure("services/cars/21",
+      {
+        update:[
+          function() {alert("updated");window.history.back();},
+          function({alert("error");}
+        ],
+        delete:[
+          function() {alert("the item was deleted");window.history.back();},
+          function({alert("error");})
+        ]
+        //create and read could also be implemented
+      }
+    );
+</script>
+```
+
+[go to main page](../Home) | [go to reference](../reference/ir)
