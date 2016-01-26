@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)
 
 
 # TIPS & TRICKS
@@ -67,4 +67,4 @@ var user=ir.getQueryString();
 ir.controller('my-data').configure('services/data/'+user);
 ```
 
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)

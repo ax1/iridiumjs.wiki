@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)
 
 # Events. Interact with the server
 
@@ -176,4 +176,4 @@ All the javascript functions are added when configuring the controller. For each
 </script>
 ```
 
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)

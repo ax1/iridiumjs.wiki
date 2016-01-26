@@ -36,12 +36,18 @@ This Javascript library is strongly oriented to these concepts:
 
 ## USAGE
 
-insert into your html page the javascript file, this js code relies on jquery so you should import it as well.
+insert into your html page the location of the latest iridium version, this js library relies on jquery so you should import it as well.
 
 ```html
-<script src="https://code.jquery.com/jquery-2.1.4.js"></script>
+<script src="https://code.jquery.com/jquery-2.2.0.min.js"></script>
 <script src="iridium/iridium.js"></script>
 ```
+or alternatively you can download the jquery & iridium javascript files to your local project folder.
+
+```html
+<script src="js/jquery-2.2.0.min.js"></script>
+<script src="http://angelrego.github.io/iridiumjs/versions/iridium-0.4.2.min.js"></script>
+
 Then, you can either add special attributes to the html tags, or use the javascript object *iridium* or *ir*.
 
 

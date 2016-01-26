@@ -1,4 +1,4 @@
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)
 
 
 # CHEAT SHEET
@@ -90,4 +90,4 @@
 </div>
 ```
 
-[go to main page](../Home) | [go to reference](../reference-index)
+[go to main page](Home) | [go to reference](reference-index)
