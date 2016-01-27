@@ -1,4 +1,4 @@
-# brackets {{}} notation
+# Variables inside html tags. Brackets {{}} notation
 
 Bind data between the view (template) and the model.
 

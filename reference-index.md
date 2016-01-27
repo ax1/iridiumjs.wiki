@@ -11,7 +11,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 * [data-bind](reference-html-data-bind)
 * [data-model](reference-html-data-model)
 * [data-provider](reference-html-data-provider)
-* [variable'{{}}' notation](reference-html-variable)
+* [variables:'{{}}' notation](reference-html-brackets)
 
 ---
 
