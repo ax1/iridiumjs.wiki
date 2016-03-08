@@ -144,7 +144,7 @@ Before deleting, a double-check method is executed.
 
 ## Configuring events: the javascript way
 
-All the javascript functions are added when configuring the controller. For each REST operation, you can implement the ok method, the error method or neither of them (undefined)
+All the javascript functions are added when configuring the controller. For each REST operation, you can implement the ok method, the error method or neither of them (undefined). Note that the custom functions have the controller object available as parameter, and therefore, the model object as well.
 
 
 ```html
@@ -163,12 +163,12 @@ All the javascript functions are added when configuring the controller. For each
     ir.controller(),configure("services/cars/21",
       {
         update:[
-          function() {alert("updated");window.history.back();},
-          function({alert("error");}
+          function(controller){alert("updated");window.history.back();},
+          function(controller){alert("error");}
         ],
         delete:[
-          function() {alert("the item was deleted");window.history.back();},
-          function({alert("error");})
+          function(){alert("the item was deleted");window.history.back();},
+          function(){alert("error");}
         ]
         //create and read could also be implemented
       }

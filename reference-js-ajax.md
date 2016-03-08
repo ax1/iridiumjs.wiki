@@ -4,11 +4,13 @@ call a service asyncronously and returns a javascript [promise](https://develope
 
 ### ajax(url,[method],[payload]) returns promise
 
-url: relatve or absolute url
-method: HTTP valid method:get post put delete ...
-payload: object containing parameters to be sent with the url
+**url**: relative or absolute url
 
-returns: promise object
+**method**: HTTP valid method:get post put delete ...
+
+**payload**: object containing parameters to be sent with the url
+
+**returns**: promise object
 
 
 ### Examples
