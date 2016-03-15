@@ -36,7 +36,7 @@ Important: if you prefer to configure controller by using javascript instead of 
 
 <!-- items/cars/[model] returns one car, we could take the model from the querystring of the page  -->
 <!-- GET items/cars/M3='{"vendor":"bmw","model":"M3"}' and page location="http://example/#/carDetails?M3"-->
-<div data-model="car{{queryString}}" data-provider="items/cars/{{queryString}}">
+<div data-model="car{{$queryString}}" data-provider="items/cars/{{$queryString}}">
   <p>{{vendor}} {{model}}</p>
 </div>
 ```

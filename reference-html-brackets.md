@@ -20,10 +20,10 @@ This notation can be inserted inside the html and in the tags properties as well
 |{{operation()}}|       the method to be executed in the controller
 |{{p1}}whatever{{p2}}|  concatenate brackets
 |{{otherModel:p1}}|     use data from a model different that the current one
-|{{queryString}}|       get the queryString itself (?33)
-|{{queryString:p1}}|    get data from queryString (?p1=33)
-|{{sessionStorage:p1}}| get data from sessionStorage
-|{{localStorage:p1}}|   get data from locaStorage
+|{{$queryString}}|       get the queryString itself (?33)
+|{{$queryString:p1}}|    get data from queryString (?p1=33)
+|{{$sessionStorage:p1}}| get data from sessionStorage
+|{{$localStorage:p1}}|   get data from locaStorage
 |<input value="{{p1}}"| In forms, the property to bind with the model, and therefore, changes in that element will be automatically updated in the page
 
 
@@ -48,7 +48,7 @@ This notation can be inserted inside the html and in the tags properties as well
 <!-- items/cars/[model] returns one car, we could take the model from the querystring of the page  -->
 <!-- change the name of the vendor and update data to server-->
 <!-- GET items/cars/M3='{"vendor":"bmw","model":"M3"}' and page location="http://example/#/carDetails?M3"-->
-<div data-model="car{{queryString}}" data-provider="items/cars/{{queryString}}">
+<div data-model="car{{$queryString}}" data-provider="items/cars/{{$queryString}}">
   <p>vendor: {{vendor}}, model: {{model}}</p>
   <p>change vendor: <input value="{{vendor}}"></p>
   <p><button onclick="{{update()}}">save changes</button></p>
@@ -64,7 +64,7 @@ This notation can be inserted inside the html and in the tags properties as well
  function cry(){ alert ("error!!");}
 </script>
 
-<div data-model="car{{queryString}}" data-provider="items/cars/{{queryString}}">
+<div data-model="car{{$queryString}}" data-provider="items/cars/{{$queryString}}">
   <p>vendor: {{vendor}}, model: {{model}}</p>
   <p>change vendor: <input value="{{vendor}}"></p>
   <p><button onclick="{{update()}}.then(smile,cry)">save changes</button></p>

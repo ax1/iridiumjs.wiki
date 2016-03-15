@@ -32,7 +32,7 @@
 
 
 ```html
-<div data-model="details-{{querystring.id}}" data-provider="services/details/{{querystring.id}}">
+<div data-model="details-{{$querystring.id}}" data-provider="services/details/{{$querystring.id}}">
      <p>name: <span>{{name}}</span></p>
      <p>phone number: <span>{{phone}}</span></p>
      <p>edit phone number<input type="text" value="{{phone}}"/></p>

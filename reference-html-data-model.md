@@ -35,7 +35,7 @@ Data-model can be dynamically configured when loading the template by using {{}}
 ```html
 
 <!-- bind template to car model, but taking the name from the queryString -->
-<div data-model="car-{{queryString:carID}}">
+<div data-model="car-{{$queryString:carID}}">
   <p>{{vendor}}</p>
   <p>{{model}}</p>
   <p>owner: {{owner:lastName}},{{owner:firsName}}</p>
