@@ -122,7 +122,7 @@ ir.controller('details').configure(myDetails);
 
 
 ```
-### Step 4, interact with the server
+### Step 4: interact with the server
 
 The controller contains 4 REST methods to be called to the server: create(), read(), update and delete().
 Call the methods the same way as getting data, by using the {{}} notation.
