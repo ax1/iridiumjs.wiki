@@ -3,9 +3,10 @@
 The HTML features can be split into ROUTING features and TEMPLATE features.
 
 ## Routing features (attributes):
-* [href](reference-html-href)
-* [data-target](reference-html-data-target)
 * [data-container](reference-html-data-container)
+* [data-event](reference-html-data-bind)
+* [data-target](reference-html-data-target)
+* [href](reference-html-href)
 
 ## Template features (attributes & {{}} notation)
 * [data-bind](reference-html-data-bind)
