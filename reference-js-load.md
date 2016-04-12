@@ -2,14 +2,13 @@
 
 Load web content (full http pages, js pages, http snippets, etc...) into the current page, by using the JQuery.load() method. 
 
-### load(url,[selector],[callback])
+### load(url,[container],[callback])
 
 **url**: relative or absolute url. The address of the resource to be loaded.
 
-**selector**: CSS selector of the element to be the container of the content.
+**container**: CSS selector of the element to be the recipient of the content.
 
 **callback**: custom function to be executed AFTER the content has been loaded. 
-
 
 ### Examples
 
