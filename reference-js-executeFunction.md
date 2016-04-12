@@ -10,7 +10,7 @@ Given a function name, execute the function in a secure manner (instead of using
 *returns void
 
 
-### Examples
+### Examples:
 
 ```javascript
 function greetings(name){ if (name==="Irina") alert ("hello"); else alert ("bye bye");}
