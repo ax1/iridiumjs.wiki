@@ -11,7 +11,7 @@ Depending on the URL, this property has different results:
 * **href='#/chapter3'**, custom behaviour. The page 'chapter3' is loaded in background into the existing page. The existing page is not needed to be refreshed. When the content is downloaded and processed, it will be displayed in the window.
 
 
-> See also data-target & data-container.
+> See also data-target, data-container & data-event.
 
 
 ### Examples:
