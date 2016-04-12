@@ -6,8 +6,8 @@ Given a function name, execute the function in a secure manner (instead of using
 
 * functionName the function name to be executed
 * params [OPTIONAL] array of params to be used as input params
-* scope [OPTIONAL] The object to search for the function definition.if scope is not set, the gglobal scope is used (window)
-*returns void
+* scope [OPTIONAL] The object to search for the function definition.if scope is not set, the global scope is used (window)
+* returns void
 
 
 ### Examples:
