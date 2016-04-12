@@ -29,7 +29,7 @@ Any HTML page can contains none, one or several models-views-controllers.
 
 ## Example: Create an html page to get a car list and details from the server
 
-### Step 1, Understand the model structure:
+### Step 1: understand the model structure:
 
 The server contains data, that you want to load into an HTML page. This data can be stored as XML, JSON, plain text, etc. The server has to send that data into JSON format, typically after a REST call. Once the JSON is parsed as javascript object, this object becomes the model.
 
@@ -57,7 +57,7 @@ var relatedItems=[
 
 
 
-### Step 2, create the templates(s) (HTML):
+### Step 2: create the templates(s) (HTML):
 
 We have typed the following templates, the variables inside "{{}}" belongs to fields in their related models. Please note the **'data-model' attribute**. This name is the same for the model, the controller and the template. A translation function t(key) is also provided to demonstrate that the template can contain not only data from the model but also execute some functions.
 
@@ -84,7 +84,7 @@ Nomenclature of a template:
 * {{'color'}}} returns the string 'color'
 
 
-### Step 3, bind data between server and web page:
+### Step 3: bind data between server and web page:
 
 The data to be painted will be retrieved by calling a URL in the server. Two options:
 
