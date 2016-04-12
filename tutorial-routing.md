@@ -78,6 +78,13 @@ ir.router('details').configure(function(){
 </script>
 ```
 
+**Example 4:**
+
+Finally, for very special cases, when you want all the links to an url behave similar, but one of the links must execute more code, you can use the data-event property, and set a function name to be executed
+
+```html
+<a href="details.html" data-target="#details" data-event="customFunction">custom link</a>
+```
 
 ***
 
