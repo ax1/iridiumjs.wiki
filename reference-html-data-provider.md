@@ -2,19 +2,22 @@
 
 The **url of the service** (typically a REST service) to perform CRUD (create read update delete) operations. This is also the url to configure the controller.
 
-This parameter is always related to data-model and it must be set in the same tag as the data-model property.
+This parameter is always related to [data-model](reference-html-data-model) and it must be set in the same tag as the data-model property.
 
-This parameter is optional, since the controller can be configured by using javascript (no need for data-provider), or by using html (data-provider is mandatory).
+This parameter is **optional**, since the controller can be configured by using javascript (no need for data-provider), or by using html (data-provider is mandatory).
 
-Data-provider should be a relative url address, the result of a GET request to this address should be in json format.
+Data-provider should be: 
+1. a relative url address, the result of a GET request to this address should be in json format.
+2. a json representation of an object (instead of calling an external url ,an object or array with the data can be provided).
 
 Data-model can be dynamically configured when loading the template by using {{}} notation.
+
 
 Important: if you prefer to configure controller by using javascript instead of html, use the `ir.controller("name").configure(url)` method.
 
 ### Syntax:
 
-<tagName data-model="cars" **data-provider="items/cars"**...></tagname> where tag name is any available html tag.
+`<tagName data-model="cars" **data-provider="items/cars"**...></tagname>` where tag name is any available html tag (div, section, p, etc...).
 
 ### Examples:
 
@@ -43,8 +46,6 @@ Important: if you prefer to configure controller by using javascript instead of 
 
 
 ```html
-
-
 <!-- If we don't have developed the service yet, we can simulate by creating a file with json content  -->
 
 <!-- file "http://example/tests/M3"-->
@@ -53,5 +54,17 @@ Important: if you prefer to configure controller by using javascript instead of 
 <!-- file "http://example"-->
 <div data-model="car-test" data-provider="tests/M3">
   <p>{{vendor}} {{model}}</p>
+</div>
+```
+
+```html
+<!-- Iterate from a list generated from the server when the page
+ was requested (dynamic server page like php, asp, etc)
+ For instance, get the available travel discounts for a user.
+ That info is not available as a rest service, and therefore 
+ the server creates a custom page for that user. 
+-->
+<div data-model="discounts" data-provider='["1000 flight points","10 free local flights", " a weekend in Panama for free"]'>
+  <p>{{0}} <button onclick="useDiscount">I want it</button></p>
 </div>
 ```
