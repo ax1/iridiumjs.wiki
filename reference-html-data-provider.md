@@ -7,6 +7,7 @@ This parameter is always related to [data-model](reference-html-data-model) and 
 This parameter is **optional**, since the controller can be configured by using javascript (no need for data-provider), or by using html (data-provider is mandatory).
 
 Data-provider should be: 
+
 1. a relative url address, the result of a GET request to this address should be in json format.
 2. a json representation of an object (instead of calling an external url ,an object or array with the data can be provided).
 
@@ -64,7 +65,7 @@ Important: if you prefer to configure controller by using javascript instead of 
  That info is not available as a rest service, and therefore 
  the server creates a custom page for that user. 
 -->
-<div data-model="discounts" data-provider='["1000 flight points","10 free local flights", " a weekend in Panama for free"]'>
+<div data-model="discounts" data-provider='["10000 flight points","10 free local flights", "A weekend in Panama for free"]'>
   <p>{{0}} <button onclick="useDiscount">I want it</button></p>
 </div>
 ```
