@@ -91,14 +91,18 @@ The data to be painted will be retrieved by calling a URL in the server. Two opt
 
 ####OPTION A: BY USING HTML (the easiest way!)
 
-Just add `data-provider` property to the template definition. data-provider can be a fixed url or a dynamic url (by using {{}} )
+Just add `data-provider` property to the template definition. data-provider can be a fixed url or a dynamic url (by using {{}} ). You can also add a javascript object or array as the provider. Just use the JSON representation of the object.
 
 ```html
 
 <div data-model='details' data-provider='cars/3327'></div>
 <div data-model='relatedItems' data-provider='cars/{{details:id}}/related'></div>
+<div data-model='friends' data-provider='["Timon","Pumba"]'></div>
 ```
 
+* Use a static or dynamic url when a REST service is available.
+
+* Use a JSON object when the data is provided by the server when requested (by using ASP, Servlet, PHP or similar), or when the REST service is not implemented yet.
 
 ####OPTION B: BY USING JAVASCRIPT (more power!)
 
@@ -113,7 +117,7 @@ ir.controller('details').configure('cars/3327');
 ir.controller('relatedItems').configure('cars/3327/related');
 ```
 
-Instead of **using a URL** for retrieving data from the server, you **can also use a javascript object** for configuration. This feature is quite useful when developing the template and want to try some tests, when the server URL is not ready yet, or when  you want to synchronize a javascript object with your html (for animating the view, for updating content when the user is clicking on a counter, etc).
+Instead of **using a URL** for retrieving data from the server, you **can also use a javascript object or array** for configuration. This feature is quite useful when developing the template and want to try some tests, when the server URL is not ready yet, or when  you want to synchronize a javascript object with your html (for animating the view, for updating content when the user is clicking on a counter, etc). The object can be provided as javascript object or as JSON String.
 
 ```javascript
 myDetails={}; myDetails.name='john'; myDetails.age=21;
