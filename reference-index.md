@@ -3,17 +3,17 @@
 The HTML features can be split into ROUTING features and TEMPLATE features.
 
 ## Routing features (attributes):
-* [data-container](reference-html-data-container)
-* [data-event](reference-html-data-event)
-* [data-target](reference-html-data-target)
-* [href](reference-html-href)
+* [data-container](reference-html-data-container), the default element to host a loaded page.
+* [data-event](reference-html-data-event), function to be executed after a page is loaded by clicking only this link.
+* [data-target](reference-html-data-target), css selector of the container to be the host of a loaded page.
+* [href](reference-html-href), a link to a page to be loaded when clicked.
 
 ## Template features (attributes & {{}} notation):
-* [data-bind](reference-html-data-bind)
-* [data-model](reference-html-data-model)
-* [data-provider](reference-html-data-provider)
-* [variables:'{{}}' notation](reference-html-brackets)
-* [templates summary](reference-html-templates)
+* [data-bind](reference-html-data-bind), hidden property for synchronizing inputs, selects and so on.
+* [data-model](reference-html-data-model), name of the template, model and controller, to contain the functions, data, and html.
+* [data-provider](reference-html-data-provider), URL (or object)of the REST service to create, read update delete (CRUD) resources.
+* [variables:'{{}}' notation](reference-html-brackets), add dynamically loaded data to html elements.
+* [templates summary](reference-html-templates), examples of different ways to implement templates.
 
 ---
 
@@ -23,7 +23,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 
 **ir**: the javascript object. This is the equivalent to $ in JQuery.
 
-**iridium**: the same as **ir**. Use ir (faster to. write) or iridium (to remind you the library name) as you like
+**iridium**: the same as **ir**. Use ir (faster to write) or iridium (to remind you the library name) as you like.
 
 **[yourAlias]**: if you prefer to use your own alias, just add var yourAlias=ir, after the library is loaded.
 
