@@ -27,7 +27,7 @@ This notation can be inserted inside the html and in the tags properties as well
 |<input value="{{p1}}"| In forms, the property to bind with the model, and therefore, changes in that element will be automatically updated in the page
 
 
- ### Examples:
+### Examples:
 
 
  ```html

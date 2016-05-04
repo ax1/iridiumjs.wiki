@@ -8,7 +8,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 * [data-target](reference-html-data-target)
 * [href](reference-html-href)
 
-## Template features (attributes & {{}} notation)
+## Template features (attributes & {{}} notation):
 * [data-bind](reference-html-data-bind)
 * [data-model](reference-html-data-model)
 * [data-provider](reference-html-data-provider)
@@ -27,16 +27,23 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 
 **[yourAlias]**: if you prefer to use your own alias, just add var yourAlias=ir, after the library is loaded.
 
+
+
 ## iridium  public variables and methods:
+
+### Related to iridium:
+
+* [controller](reference-js-controller), get the controller in the MVC pattern. Configure, send CRUD requests, update the view, etc.
+* [model](reference-js-model) , the smart object containing the data. Changes in the model will update the view and vice-versa.
+* [router](reference-js-router) , get a router object, configure, run.
+* [security](reference-js-security) , keep status of authentication, security items.
+
+### General purpose functions:
+
 * [ajax](reference-js-ajax) , easiest way to execute a generic ajax call.
 * [ajaxForm](reference-js-ajaxForm) , call ajax request by passing just the form name.
-* [controller](reference-js-controller), get the controller in the MVC pattern. Configure, send CRUD requests, update the view, etc.
-* [ajaxForm](reference-js-ajaxForm) , call ajax request by passing just the form name.
-* [executeFunction](reference-js-executeFunction) , safer alternative to eval().
-* [getFormData](reference-js-getFormData) , return the form parameters in JSON format.//TODO ANGEL check if jquery replacement, or change to formData()
+* [formData](reference-js-formData) , return the form parameters in JSON format.//TODO ANGEL check if jquery replacement, or change to formData()
 * [queryString](reference-js-queryString) , get the real querystring from the url in address bar.
 * [load](reference-js-load) , load an http page in background.
-* [model](reference-js-model) , the smart object containing the data. Changes in the model will update the view and vice-versa.
-* [security](reference-js-security) , keep status of authentication, security items.
 * [session](reference-js-session) , manage some session data on the client side.
-* [router](reference-js-router) , get a router object, configure, run.
+* [run](reference-js-run) , safer alternative to eval().
