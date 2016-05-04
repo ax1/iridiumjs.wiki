@@ -11,7 +11,7 @@ Let's explain these concepts:
 
 #### When developing the application:
 
-* **Model**: Javascript empty object (skeleton of data). Example: var model={id:, user:"", age:}. Definition of a data structure. This is the equivalent of a java class or a c++ struct.
+* **Model**. Javascript empty object (skeleton of data). Example: var model={id:, user:"", age:}. Definition of a data structure. This is the equivalent of a java class or a c++ struct.
 
 * **Template (view)**. HTML structure containing custom attributes and expressions , to allow loading, displaying and saving data with the server.
 
@@ -19,7 +19,7 @@ Let's explain these concepts:
 
 #### When running the application:
 
-* **Model**: Javascript object loaded with real content. Example: var model={id:1188, user:"frank", age:33}.
+* **Model**. Javascript object loaded with real content. Example: var model={id:1188, user:"frank", age:33}.
 
 * **View**. The HTML template processed, with real content loaded from the model and synchronized with it.
 
@@ -89,7 +89,7 @@ Nomenclature of a template:
 The data to be painted will be retrieved by calling a URL in the server. Two options:
 
 
-####OPTION A: BY USING HTML (the easiest way!)
+#### OPTION A: BY USING HTML (the easiest way!)
 
 Just add `data-provider` property to the template definition. data-provider can be a fixed url or a dynamic url (by using {{}} ). You can also add a javascript object or array as the provider. Just use the JSON representation of the object.
 
@@ -104,7 +104,7 @@ Just add `data-provider` property to the template definition. data-provider can 
 
 * Use a JSON object when the data is provided by the server when requested (by using ASP, Servlet, PHP or similar), or when the REST service is not implemented yet.
 
-####OPTION B: BY USING JAVASCRIPT (more power!)
+#### OPTION B: BY USING JAVASCRIPT (more power!)
 
  We will use the **controller** object, to configure that URL. Once the controller is configured, the template is filled with real content (the view). Before the controller is configured, you can execute any javascript code (to create a custom url , to display that a huge amount of data is about to be loaded, etc), and then, call the configure() method.
 
@@ -132,8 +132,6 @@ The controller contains 4 REST methods to be called to the server: create(), rea
 Call the methods the same way as getting data, by using the {{}} notation.
 
 ```html
-
-
 <div data-model="details">
     <div><input name="name" value="{{name}}"</span></div>
     <div><button onclick="{{update()}}">save</button></div>
@@ -141,5 +139,28 @@ Call the methods the same way as getting data, by using the {{}} notation.
 </div>
 ```
 
+
+---
+
+## Complex templates
+
+Several templates can be added in the same page. They can be independent templates, or nested templates. Check [reference templates](reference-html-templates.md) for examples. Basically, you can insert templates inside parent templates.
+The {{variable}} inside a template takes data from his model, except but the template definition tag (the tag containing the <code>data-model</code> attribute).
+
+```html
+<!-- nested templates
+     data-provider gets the address ID from user-detals object
+     street, number and code are related to user-details-address object
+-->
+<section data-model="user-details" data-provider="users/details">
+  <p>{{name}}</p>
+  <p>{{surname}}</p>
+  <div data-model="user-details-address" data-provider="locations/{{address}}">
+        <p>Street: {{street}}</p>
+        <p>Number: {{number}}</p>
+        <p>Postal code: {{code}}</p>
+  </div>
+</section>
+```
 
 [go to main page](Home) | [go to reference](reference-index)
