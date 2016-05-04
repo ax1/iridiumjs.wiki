@@ -5,7 +5,7 @@
 
 A template is an HTML skeleton, that is rendered later into the browser by loading data dynamically. This process is not executed in the server, but in the client (the browser).
 
-Check [data-model](reference-html-data-model), [data-provider](reference-html-data-provider) and [brackets {{}}](reference-html-data-brackets) notation for more info.
+Check [data-model](reference-html-data-model), [data-provider](reference-html-data-provider) and [brackets {{}}](reference-html-brackets) notation for more info.
 
 Examples (partial snippets for easy understanding):
 
