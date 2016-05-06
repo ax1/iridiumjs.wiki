@@ -1,5 +1,3 @@
-[go to main page](Home) | [go to reference](reference-index)
-
 # Events. Interact with the server
 
 In this chapter you will learn:
@@ -174,5 +172,3 @@ All the javascript functions are added when configuring the controller. For each
     );
 </script>
 ```
-
-[go to main page](Home) | [go to reference](reference-index)

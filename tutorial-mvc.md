@@ -1,6 +1,3 @@
-[go to main page](Home) | [go to reference](reference-index)
-
-
 # Model-View-Controller. Display, get, save data.
 
 ---
@@ -162,5 +159,3 @@ The {{variable}} inside a template takes data from his model, except but the tem
   </div>
 </section>
 ```
-
-[go to main page](Home) | [go to reference](reference-index)

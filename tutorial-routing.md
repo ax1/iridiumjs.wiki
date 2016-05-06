@@ -1,5 +1,3 @@
-[go to main page](Home) | [go to reference](reference-index)
-
 # Load HTML dynamically. Routing.
 
 
@@ -133,7 +131,3 @@ Using a customized router.
     });
 </script>
 ```
-
-
-
-[go to main page](Home) | [go to reference](reference-index)

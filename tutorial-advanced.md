@@ -1,6 +1,3 @@
-[go to main page](Home) | [go to reference](reference-index)
-
-
 # TIPS & TRICKS
 
 ---
@@ -66,5 +63,3 @@ ir.controller('my-data').configure('services/data/{{user-summary:id}}');
 var user=ir.getQueryString();
 ir.controller('my-data').configure('services/data/'+user);
 ```
-
-[go to main page](Home) | [go to reference](reference-index)

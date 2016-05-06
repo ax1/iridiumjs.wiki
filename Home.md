@@ -1,5 +1,3 @@
-[go to reference](reference-index)
-
 # **IRIDIUM.JS** #
 
 ***
@@ -92,6 +90,3 @@ Contents:
 
 > Tip: the tutorial covers the most common scenarios.
 > First, finish the tutorial. Then go back to each page of the tutorial and check reference pages for every property learned. You will master the library!!!.
-
----
- [go to reference](reference-index)
