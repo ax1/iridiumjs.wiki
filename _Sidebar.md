@@ -2,8 +2,7 @@
 
 [CheatSheet](tutorial-cheatsheet)
 
-[Tutorial]
-
+Tutorial
 - [Routing](tutorial-routing)
 - [MVC](tutorial-mvc)
 - [Events](tutorial-events)
@@ -12,6 +11,5 @@
 - [Demo](tutorial-demo)
 - [Advanced](tutorial-advanced)
 
-[Reference]
-
+Reference
 - [Index](reference-index)
