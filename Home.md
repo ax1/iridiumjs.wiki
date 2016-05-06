@@ -91,7 +91,6 @@ Contents:
 * [Advanced. Tips & tricks](tutorial-advanced)
 
 > Tip: the tutorial covers the most common scenarios.
-
 > First, finish the tutorial. Then go back to each page of the tutorial and check reference pages for every property learned. You will master the library!!!.
 
 ---
