@@ -1,6 +1,3 @@
-[go to main page](Home) | [go to reference](reference-index)
-
-
 # CHEAT SHEET
 
 ## Use iridium ##
@@ -89,5 +86,3 @@
     <button onclick="{{update()}}.then(functionOK,functionError)">save & notify</button>
 </div>
 ```
-
-[go to main page](Home) | [go to reference](reference-index)

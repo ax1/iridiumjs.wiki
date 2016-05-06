@@ -1,8 +1,8 @@
 [Home](Home)
 
-[CheatSheet](tutorial-cheatsheet)
+[CheatSheet](cheatsheet)
 
-Tutorial
+[Tutorial](tutorial-index)
 - [Routing](tutorial-routing)
 - [MVC](tutorial-mvc)
 - [Events](tutorial-events)
@@ -11,5 +11,4 @@ Tutorial
 - [Demo](tutorial-demo)
 - [Advanced](tutorial-advanced)
 
-Reference
-- [Index](reference-index)
+[Reference-API](reference-index)
