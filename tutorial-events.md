@@ -117,7 +117,7 @@ But, what happens if we want to update favorites directly in the server?. Let's 
      }
 ```
 
-The latter example demonstrates that iridium operations with the server return javascript ** [promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)**, so we can add our functionality after the operation was success or error.
+The latter example demonstrates that iridium operations with the server return javascript **[promises](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)**, so we can add our functionality after the operation was success or error.
 
 While the above examples are ok for a quick design, the cleanest way to implement custom methods is by configuring the controller. There are two flavors, the html flavor and the javascript flavor. People who like html tagging will prefer the first one while the javascript guys will use the second one.
 
@@ -151,7 +151,6 @@ All the javascript functions are added when configuring the controller. For each
 
 
 <div data-model="car21" data-provider="services/cars/21">
-<div data-model="car21" data-provider="services/cars/21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
     <button onclick="{{update()}}">save</button>
@@ -160,7 +159,7 @@ All the javascript functions are added when configuring the controller. For each
 </div>
 
 <script>
-    ir.controller(),configure("services/cars/21",
+    ir.controller("car21").configure("services/cars/21",
       {
         update:[
           function(controller){alert("updated");window.history.back();},
