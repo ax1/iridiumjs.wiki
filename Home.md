@@ -67,7 +67,7 @@ Then, you can either add special attributes to the html tags, or use the javascr
 ## CHEAT SHEET
 
 
-For a quick reminder of features, please check the  [cheat sheet](tutorial-cheatsheet)
+For a quick review of features, please check the  [cheat sheet](cheatsheet)
 
 ***
 
