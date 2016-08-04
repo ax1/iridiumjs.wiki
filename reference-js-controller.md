@@ -19,7 +19,7 @@ The controller object most useful methods and properties are:
   - param customEvents: an object containing a set of functions to be executed AFTER the REST service call has been processed (note: if functions has to te called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.
 
   - param options: list of custom options for that controller. If two options or more, separate them with an space character. Allowed options are:
-    - `autoload`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
+    - `autorefresh`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
 
     - `autosave`: save automatically the data (model) in the server when a change has ocurred. For instance when typing in an input field, and two-way databinding is activated, the model is changing, so the updates are sent to the server. This option is really useful to emulate native apps behaviour, instead of adding a `save` button when the content changes.
 
@@ -66,7 +66,7 @@ This new example shows real time reaction to changes. The user does not need to 
 <!--html only,
 the controller object will take the options from the template-->
  <div data-model="car21" data-provider="services/cars/21"
- data-options="autosave autoload">
+ data-options="autosave autorefresh">
    <p>change name: <input name="carName" value="{{name}}"/></p>
    <p>current owner: {{owner}}</p>
    <p>bid timeout: {{time}}</p>
@@ -82,7 +82,7 @@ the controller object will configure the url and the options-->
    <p>bid timeout: {{time}}</p>
  </div>
  <script>
-  ir.controller("car21").configure("services/cars/21",null,"autosave autoload"));
+  ir.controller("car21").configure("services/cars/21",null,"autosave autorefresh"));
  </script>
 ```
 

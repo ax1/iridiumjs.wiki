@@ -177,9 +177,9 @@ All the javascript functions are added when configuring the controller. For each
 
 While adding custom events is as easy as playing tic-tac-toe, some code or configuration must be written. This time is the best resource for a developer so why not to save your time by allowing to configure real time events just with few keywords.
 
-`autoload` and `autosave` are two options that may be useful for you, when the app must respond to changes quickly.
+`autorefresh` and `autosave` are two options that may be useful for you, when the app must respond to changes quickly.
 
-- `autoload` will update the content from the server (no need to implement your own pull).
+- `autorefresh` will update the content from the server (no need to implement your own pull).
 
 - `autosave` will save the data to the server when the data has changed (no need for the user to press any 'save content' button).
 
@@ -190,7 +190,7 @@ As with other functionalities, you can either add these options by using the HTM
 <!--html only,
 the controller object will take the options from the template-->
  <div data-model="car21" data-provider="services/cars/21"
- data-options="autosave autoload">
+ data-options="autosave autorefresh">
    <p>change name: <input name="carName" value="{{name}}"/></p>
    <p>current owner: {{owner}}</p>
    <p>bid timeout: {{time}}</p>
@@ -206,6 +206,6 @@ the controller object will configure the url and the options-->
    <p>bid timeout: {{time}}</p>
  </div>
  <script>
-  ir.controller("car21").configure("services/cars/21",null,"autosave autoload"));
+  ir.controller("car21").configure("services/cars/21",null,"autosave autorefresh"));
  </script>
 ```
