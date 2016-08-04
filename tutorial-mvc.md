@@ -83,8 +83,15 @@ Nomenclature of a template:
 
 ### Step 3: bind data between server and web page:
 
-The data to be painted will be retrieved by calling a URL in the server. Two options:
+The data to be painted will be retrieved by calling a URL in the server.
 
+The url can be:
+- a relative address to a service in the same domain of the web application `services/cars`
+- localStorage or sessionStorage for offline services (these objects will behave as a service) `locaStorage/cars`
+- a javascript object for temporary data `{id:1234,vendor:"cadillac"}`  
+
+
+Two flavours for binding the service with the data, either HTML based or javascript based:
 
 #### OPTION A: BY USING HTML (the easiest way!)
 

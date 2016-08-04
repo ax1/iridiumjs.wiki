@@ -13,7 +13,7 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 
 The controller object most useful methods and properties are:
 - **configure (urlOrObject, customEvents):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be ommited if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template
-  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data.
+  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses
   - param customEvents: an object containing a set of functions to be executed AFTER the REST service call has been processed (note: if functions has to te called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.
 
 
@@ -57,4 +57,14 @@ Add a javascript object as the data provider. Useful when testing or when a pure
 ```javascript
 var myCar={name:"mini clubman", color:"red"};
 ir.controller("car21").configure(myCar));
+```
+
+
+Create an offline application. Data will be saved locally (in the user's device). This data could be saved later to the server on demand or periodically, but the user can play the application even if there is no internet connection.
+
+```javascript
+
+ir.controller("tasks").configure('locaStorage/myTasks'));
+//the tasks should be loaded in the template <div data-model='tasks'>
+
 ```

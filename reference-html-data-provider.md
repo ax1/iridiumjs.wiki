@@ -1,15 +1,16 @@
 # data-provider
 
-The **url of the service** (typically a REST service) to perform CRUD (create read update delete) operations. This is also the url to configure the controller.
+The **url of the service** (typically a REST service) to perform CRUD operations (create read update delete) . This is also the url to configure the controller.
 
 This parameter is always related to [data-model](reference-html-data-model) and it must be set in the same tag as the data-model property.
 
 This parameter is **optional**, since the controller can be configured by using javascript (no need for data-provider), or by using html (data-provider is mandatory).
 
-Data-provider should be: 
+Data-provider should be:
 
-1. a relative url address, the result of a GET request to this address should be in json format.
-2. a json representation of an object (instead of calling an external url ,an object or array with the data can be provided).
+1. a relative url address, the result of a GET request to this address should be in json format. Absolute urls to external services are not allowed for security reasons.`services/cars/1177`
+2. the localStorage and sessionStorage javascript variables (emulating a url service). Really useful for local preferences, local persistency, or for offline tasks.`localStorage/cars/1177` or `sessionStorage/cars/1177`
+3. a json representation of an object (instead of calling an external url ,an object or array with the data can be provided).`'["milk","bread","jam"]'`
 
 Data-model can be dynamically configured when loading the template by using {{}} notation.
 
@@ -18,7 +19,7 @@ Important: if you prefer to configure controller by using javascript instead of 
 
 ### Syntax:
 
-`<tagName data-model="cars" **data-provider="items/cars"**...></tagname>` where tag name is any available html tag (div, section, p, etc...).
+`<tagName data-model="cars" **data-provider="items/cars"**...></tagname>` where tagName is any available html tag (div, section, p, etc...).
 
 ### Examples:
 
@@ -62,10 +63,17 @@ Important: if you prefer to configure controller by using javascript instead of 
 <!-- Iterate from a list generated from the server when the page
  was requested (dynamic server page like php, asp, etc)
  For instance, get the available travel discounts for a user.
- That info is not available as a rest service, and therefore 
- the server creates a custom page for that user. 
+ That info is not available as a rest service, and therefore
+ the server creates a custom page for that user.
 -->
 <div data-model="discounts" data-provider='["10000 flight points","10 free local flights", "A weekend in Panama for free"]'>
   <p>{{0}} <button onclick="useDiscount">I want it</button></p>
+</div>
+```
+
+```html
+<!-- Create an empty object in localStorage (or read it if available) and use it as an external service -->
+<div data-model="preferences" data-provider="localStorage/my-preferences">
+  <p style='background-color:{{background}}'></p>
 </div>
 ```
