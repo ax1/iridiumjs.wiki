@@ -172,3 +172,40 @@ All the javascript functions are added when configuring the controller. For each
     );
 </script>
 ```
+
+## Real time built-in features. load and save data automatically.
+
+While adding custom events is as easy as playing tic-tac-toe, some code or configuration must be written. This time is the best resource for a developer so why not to save your time by allowing to configure real time events just with few keywords.
+
+`autoload` and `autosave` are two options that may be useful for you, when the app must respond to changes quickly.
+
+- `autoload` will update the content from the server (no need to implement your own pull).
+
+- `autosave` will save the data to the server when the data has changed (no need for the user to press any 'save content' button).
+
+As with other functionalities, you can either add these options by using the HTML way or the Javascript way. Check reference in [data-options atttribute](reference-html-data-options) and in [ir.controller().configure(...options...)](reference-js-controller) for more information. Two examples are displayed to show how easy is to configure real time capabilities without coding and without using websockets.
+
+
+```html
+<!--html only,
+the controller object will take the options from the template-->
+ <div data-model="car21" data-provider="services/cars/21"
+ data-options="autosave autoload">
+   <p>change name: <input name="carName" value="{{name}}"/></p>
+   <p>current owner: {{owner}}</p>
+   <p>bid timeout: {{time}}</p>
+ </div>
+```
+
+```html
+<!--js only,
+the controller object will configure the url and the options-->
+ <div data-model="car21">
+   <p>change name: <input name="carName" value="{{name}}"/></p>
+   <p>current owner: {{owner}}</p>
+   <p>bid timeout: {{time}}</p>
+ </div>
+ <script>
+  ir.controller("car21").configure("services/cars/21",null,"autosave autoload"));
+ </script>
+```

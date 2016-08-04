@@ -12,9 +12,16 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 - returns: a controller object, containing the model and the methods to perform REST calls against the server.
 
 The controller object most useful methods and properties are:
-- **configure (urlOrObject, customEvents):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be ommited if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template
-  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses
+- **configure (urlOrObject, customEvents,options):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be ommited if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template.
+
+  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses.
+
   - param customEvents: an object containing a set of functions to be executed AFTER the REST service call has been processed (note: if functions has to te called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.
+
+  - param options: list of custom options for that controller. If two options or more, separate them with an space character. Allowed options are:
+    - `autoload`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
+
+    - `autosave`: save automatically the data (model) in the server when a change has ocurred. For instance when typing in an input field, and two-way databinding is activated, the model is changing, so the updates are sent to the server. This option is really useful to emulate native apps behaviour, instead of adding a `save` button when the content changes.
 
 
 - **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
@@ -51,6 +58,34 @@ The controller object most useful methods and properties are:
      );
  </script>
 ```
+
+
+This new example shows real time reaction to changes. The user does not need to check for updates or click on a button to save new data. The `data-options` property improves the user experience, while keeping the code really clean and small for the developers.
+
+```html
+<!--html only,
+the controller object will take the options from the template-->
+ <div data-model="car21" data-provider="services/cars/21"
+ data-options="autosave autoload">
+   <p>change name: <input name="carName" value="{{name}}"/></p>
+   <p>current owner: {{owner}}</p>
+   <p>bid timeout: {{time}}</p>
+ </div>
+```
+
+```html
+<!--js only,
+the controller object will configure the url and the options-->
+ <div data-model="car21">
+   <p>change name: <input name="carName" value="{{name}}"/></p>
+   <p>current owner: {{owner}}</p>
+   <p>bid timeout: {{time}}</p>
+ </div>
+ <script>
+  ir.controller("car21").configure("services/cars/21",null,"autosave autoload"));
+ </script>
+```
+
 
 Add a javascript object as the data provider. Useful when testing or when a pure client-side data is needed.
 
