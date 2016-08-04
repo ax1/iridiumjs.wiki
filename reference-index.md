@@ -11,6 +11,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 ## Template features (attributes & {{}} notation):
 * [data-bind](reference-html-data-bind), hidden property for synchronizing inputs, selects and so on.
 * [data-model](reference-html-data-model), name of the template, model and controller, to contain the functions, data, and html.
+* [data-options](reference-html-data-options), autorefresh, autosave and some other handy options
 * [data-provider](reference-html-data-provider), URL (or object)of the REST service to create, read update delete (CRUD) resources.
 * [variables:'{{}}' notation](reference-html-brackets), add dynamically loaded data to html elements.
 * [templates summary](reference-html-templates), examples of different ways to implement templates.

@@ -23,6 +23,7 @@
 * html templating
   * [data-bind](reference-html-data-bind)
   * [data-model](reference-html-data-model)
+  * [data-options](reference-html-data-options)
   * [data-provider](reference-html-data-provider)
   * [{{}} notation](reference-html-brackets)
   * [templates summary](reference-html-templates)
@@ -34,7 +35,7 @@
   * [router](reference-js-router)
   * [security](reference-js-security)
 
-  
+
 * javascript util functions
   * [ajax](reference-js-ajax)
   * [ajaxForm](reference-js-ajaxForm)
