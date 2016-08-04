@@ -1,8 +1,8 @@
-[Home](Home)
+### [Home](Home)
 
-[CheatSheet](cheatsheet)
+### [CheatSheet](cheatsheet)
 
-[Tutorial](tutorial-index)
+### [Tutorial](tutorial-index)
 - [Routing](tutorial-routing)
 - [MVC](tutorial-mvc)
 - [Events](tutorial-events)
@@ -11,16 +11,16 @@
 - [Demo](tutorial-demo)
 - [Advanced](tutorial-advanced)
 
-[Reference-API](reference-index)
+### [Reference-API](reference-index)
 
-* html routing
+* #### html routing
   * [data-container](reference-html-data-container)
   * [data-event](reference-html-data-event)
   * [data-target](reference-html-data-target)
   * [href](reference-html-href)
 
 
-* html templating
+* #### html templating
   * [data-bind](reference-html-data-bind)
   * [data-model](reference-html-data-model)
   * [data-options](reference-html-data-options)
@@ -29,14 +29,13 @@
   * [templates summary](reference-html-templates)
 
 
-* javascript useful objects
+* #### javascript objects
   * [controller](reference-js-controller)
   * [model](reference-js-model)
   * [router](reference-js-router)
   * [security](reference-js-security)
 
-
-* javascript util functions
+* #### javascript utils
   * [ajax](reference-js-ajax)
   * [ajaxForm](reference-js-ajaxForm)
   * [formData](reference-js-formData)
