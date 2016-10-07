@@ -4,7 +4,7 @@ Perform custom code when requesting a page. Override the default behaviour.
 
 When a new page is requested, the address in the browser's location bar shows the page that will be downloaded (or processed). For instance:
 - `http://localhost` is our starting page.
-- `http://localhost/news` a FULL new page would be retrieved,loaded and displayed.
+- `http://localhost/news` a FULL new page would be retrieved, loaded and displayed.
 - `http://localhost/news/#/international` (note the #). The international page is downloaded and loaded INTO news page. This is the normal behaviour with iridium.
 - `http://localhost/news/#/international`  if a custom router() has been implemented, the behaviour can be anything. In fact, it is a javascript function, so it can download pages, create custom html, perform filters, etc.   
   
