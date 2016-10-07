@@ -24,16 +24,20 @@ the router object contains the following methods:
 
 ## Examples
 
-```javascript
+```html
+<aside class='visible'><aside>
+<div><a href='#/international'>go to international news</a></div>
+
+<script>
 //when requesting http://localhost/index.html,
 //two different pages are loaded into different containers
 ir.router('').configure(()=>{
   ir.load('cnn/all','#layer-news')
-  ir.load('cnn/sections','#layer-sections.visible')
+  ir.load('cnn/sections','aside.visible')
 })
 
 //when requesting http://localhost/index.html#/international,
 //the cnn/intl page is loaded into <div id="layer-news">
 ir.router('international').configure(()=>ir.load('cnn/intl','#layer-news'))
-
+</script>
 ```
