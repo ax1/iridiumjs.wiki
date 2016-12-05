@@ -10,6 +10,7 @@ Note that this method is only a shortcut to ir.controller(name).model. Note also
 ### ir.model (name)
 
 - param name: the name of the controller=view(template)=model
+
 - returns: a model, containing the real javascript object, and method to get and set values.
 
 
@@ -18,6 +19,7 @@ useful methods and properties:
 - get(key): get the value. Key can be simple (key="color") or complex (key="resources.3.color").
 - set(key,value): update the model. Key can be simple (key="color") or complex (key="resources.3.color").
 - add(key,value): add new value, when the object to add the value is an array. Key can be an index (key=0, add to beginning of array) or the index of a sub-object in the model (key=resources.0, add to the beginning of resources)
+- delete(key): delete property (or item position if array)
 
 ## Examples
 
