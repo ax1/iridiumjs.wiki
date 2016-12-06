@@ -13,6 +13,7 @@ This notation can be inserted inside the html and in the tags properties as well
 | nomenclature|         description   	|
 |---|                   ---	|
 |{{p1}}|                if model is an object,the property of the model to work with   	|
+|{{function1()}}|       a function added to the controller (ir.controller('').function1=function(){})   	|
 |{{p1.p1...}}|          if model is an object with properties and subproperties   	|
 |{{0}}|                 if model is an array, the item to work with
 |{{0.p1}}|              if model is an array of objects, the property to work with
@@ -69,4 +70,17 @@ This notation can be inserted inside the html and in the tags properties as well
   <p>change vendor: <input value="{{vendor}}"></p>
   <p><button onclick="{{update()}}.then(smile,cry)">save changes</button></p>
 </div>
+```
+
+```html
+<!-- call a custom function-->
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{general:delete()}}">delete</button>
+  </p>
+</div>
+<script>
+  ir.controller('general').check=function(){/*do whatever*/}
+</script>
 ```

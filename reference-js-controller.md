@@ -28,6 +28,7 @@ The controller object most useful methods and properties are:
 
 - **create(), read(), update(), delete()**. Internal methods of the controller to perform REST calls. create=POST, read=GET, update=PUT, delete=DELETE.
 
+- **customFunction()**. Custom functions can also be added directly to the controller.
 ## Examples
 
  Create a page to be processed in the client side. Note that only the custom functions you really need are implemented. Note also that you can use a different function depending on a success response from the server, or if an error is retrieved.
@@ -102,4 +103,18 @@ Create an offline application. Data will be saved locally (in the user's device)
 ir.controller("tasks").configure('locaStorage/myTasks'));
 //the tasks should be loaded in the template <div data-model='tasks'>
 
+```
+
+Add a custom function. This fucntion can later be called by a button.
+```html
+<!-- call a custom function-->
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{general:delete()}}">delete</button>
+  </p>
+</div>
+<script>
+  ir.controller('general').check=function(){/*do whatever*/}
+</script>
 ```

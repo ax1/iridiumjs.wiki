@@ -172,6 +172,22 @@ All the javascript functions are added when configuring the controller. For each
     );
 </script>
 ```
+## custom functions
+
+For special cases, you can attach custom functions to controllers (even if they are not configured yet), and then they can be called from the template like {{customFunction()}}
+
+```html
+<!-- call a custom function-->
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{general:delete()}}">delete</button>
+  </p>
+</div>
+<script>
+  ir.controller('general').check=function(){/*do whatever*/}
+</script>
+```
 
 ## Real time built-in features. load and save data automatically.
 

@@ -166,3 +166,15 @@ The {{variable}} inside a template takes data from his model, except but the tem
   </div>
 </section>
 ```
+
+## Getting data from other models
+
+When you need to get data from another model different than the current one, you can use the {{anotherModel:key}} syntax. You can also get data from useful objects as qeryString or sessionStorage. See [reference-html-brackets] for more details.
+
+```html
+<div data-model="details-{{queryString:id}}">
+    <div><input name="name" value="{{name}}"</span></div>
+    <div><img src='{{resources:imageURL}}'/></div>
+</div>
+```
+ 
