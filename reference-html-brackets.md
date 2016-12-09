@@ -57,8 +57,6 @@ This notation can be inserted inside the html and in the tags properties as well
 ```
 
 ```html
-
-
 <!--perform a custom method AFTER update in server is ok, or error  -->
 <script>
  function smile(){ alert ("success!!");}
@@ -82,5 +80,19 @@ This notation can be inserted inside the html and in the tags properties as well
 </div>
 <script>
   ir.controller('general').check=function(){/*do whatever*/}
+</script>
+```
+
+```html
+<!-- update message if too much coffee-->
+<div data-model="cups" data-provider="services/dailyCups">
+  <p>daily cups of coffee: <input name="coffees" value="{{total}}"/></p>
+  <p class="{{showCoffeeWarning()}}">Don't take so much coffee!!!</p>
+</div>
+<script>
+  ir.controller('cups').showCoffeeWarning=function(){
+    if (if this.model.get("total")>3) return ""
+    else return "hidden"
+  }
 </script>
 ```
