@@ -24,7 +24,7 @@ You can create a smaller (and easier to maintain) details page, containing just 
 ```html
 
 <!-- ENHANCED HTML, when clicked, an smaller details.html will be loaded in background while
- the full page is not refreshed (the page is loaded into the default container (id="data-container)"--->
+ the full page is not refreshed (the page is loaded into the default container (id="data-container)"-->
 <a href="#/details.html" data-target="#details">details</a>
 <!-- if no data-target is defined, the default container will be an id layer with the same name <div id="details" -->
 <a href="#/details">details</a>
