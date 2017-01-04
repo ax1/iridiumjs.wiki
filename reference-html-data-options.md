@@ -12,7 +12,7 @@ Available options:
 
 - `autorefresh`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
 
-- `autosave`: save automatically the data (model) in the server when a change has ocurred. For instance when typing in an input field, and two-way databinding is activated, the model is changing, so the updates are sent to the server. This option is really useful to emulate native apps behaviour, instead of adding a `save` button when the content changes.
+- `autosave`: save automatically the data (model) in the server when a change has occurred. For instance when typing in an input field, and two-way data binding is activated, the model is changing, so the updates are sent to the server. This option is really useful to emulate native apps behaviour, instead of adding a `save` button when the content changes.
 
 ### Examples:
 

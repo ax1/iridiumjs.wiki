@@ -28,7 +28,9 @@ The controller object most useful methods and properties are:
 
 - **create(), read(), update(), delete()**. Internal methods of the controller to perform REST calls. create=POST, read=GET, update=PUT, delete=DELETE.
 
-- **remove(element)**. Delete the element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method. This method is intended to perform delete operations and discard them without side effects. The `element` parameter can be either the related object in the model `<div>{{prop}}</div> `, or a child tag `<div>{{prop}} <button onclick="{{remove(this){{}}">remove</button></div>`.
+- **add(key,value)**. [ONLY FOR ARRAY RESOURCES] Add an element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). Another option is to create a function to call controller.model.add(k,v) 
+
+- **remove(element)**. [ONLY FOR ARRAY RESOURCES] Delete the element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). This method is intended to perform delete operations and discard them without side effects. The `element` parameter can be either the related object in the model `<div>{{prop}}</div> `, or a child tag `<div>{{prop}} <button onclick="{{remove(this){{}}">remove</button></div>`.
 
 - **paint()**. Call the view to be rendered again, even if no changes in the model. When complex behaviour can not be implemented by using only the library features, custom javascript code has to be typed. In this case, it is useful to perform everything with plain javascript, and then call the paint() method to render the result.
 
