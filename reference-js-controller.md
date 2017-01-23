@@ -12,17 +12,35 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 - returns: a controller object, containing the model and the methods to perform REST calls against the server.
 
 The controller object most useful methods and properties are:
-- **configure (urlOrObject, customEvents,options):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be omitted if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template.
+
+- **configure(urlOrObject [,options] [,customMethods]):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be omitted if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template.
 
   -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses.
 
-  - param customEvents: an object containing a set of functions to be executed AFTER the REST service call has been processed (note: if functions has to be called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.
-
-  - param options: list of custom options for that controller. If two options or more, separate them with an space character. Allowed options are:
+  - (optional) param options: list of custom options for that controller. If two options or more, separate them with an space character. Allowed options are:
     - `autorefresh`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
 
     - `autosave`: save automatically the data (model) in the server when a change has occurred. For instance when typing in an input field, and two-way databinding is activated, the model is changing, so the updates are sent to the server. This option is really useful to emulate native apps behaviour, instead of adding a `save` button when the content changes.
 
+  - (optional) param customMethods: an object containing a set of custom functions for the controller. See the `controller.extend()` method.
+
+-**extend(customMethods):** increase the functionality of the controller by adding new methods. These methods can be called later from the controller or from the view (i.e: `<button onclick='{{executeAll()}}'>execute</button>`). These methods have the `this` element referenced to the controller.
+
+  -param customMethods: Two kind of functions can be declared:
+
+    - custom functionality: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden. Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this` variable (but the controller could be get from ir.controller if needed).
+
+    - events: some other method names are intended to be executed automatically before or after the CRUD calls to the backend (beforeRead, afterReadSuccess, afterReadError, beforeCreate, afterCreate,...).
+
+    - return: the controller object.
+
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+   ################REPLACE THIS WITH THE NEW BEHAVIOUR############## to be executed AFTER the REST service call has been processed (note: if functions has to be called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+################REPLACE THIS WITH THE NEW BEHAVIOUR##############
 
 - **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
 
@@ -114,7 +132,7 @@ ir.controller("tasks").configure('locaStorage/myTasks'));
 
 ```
 
-Add a custom function. This fucntion can later be called by a button.
+Add a custom function. This function can later be called by a button.
 ```html
 <!-- call a custom function-->
 <div data-model="car21" data-provider="services/cars/21">
@@ -125,5 +143,45 @@ Add a custom function. This fucntion can later be called by a button.
 </div>
 <script>
   ir.controller('general').check=function(){/*do whatever*/}
+</script>
+```
+
+
+Add several custom functions by using extend. They can also be declared by using several ir.controller.funcName, but this way is more elegant
+```html
+<!-- call a custom function-->
+<div data-model="car21" data-provider="services/cars/21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{general:delete()}}">delete</button>
+  </p>
+</div>
+<script>
+  ir.controller('general').extend({
+    check(){...},
+    uncheck(){...}
+  })
+</script>
+```
+
+This time, use only javascript to extend and configure controller (instead of data-provider attributes)
+```html
+<!-- call a custom function-->
+<div data-model="car21">
+  <p>change name: <input name="carName" value="{{name}}"/></p>
+  <p>
+    <button onclick="{{general:delete()}}">delete</button>
+  </p>
+</div>
+<script>
+  //controller cars
+  ir.controller('car21').configure("services/cars/21")
+  //controller general
+  ir.controller('general')
+  .extend({
+    check(){...},
+    uncheck(){...}
+  })
+  .configure('services/general')  
 </script>
 ```
