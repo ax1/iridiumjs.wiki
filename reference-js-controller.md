@@ -30,17 +30,9 @@ The controller object most useful methods and properties are:
 
     - custom functionality: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden. Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this` variable (but the controller could be get from ir.controller if needed).
 
-    - events: some other method names are intended to be executed automatically before or after the CRUD calls to the backend (beforeRead, afterReadSuccess, afterReadError, beforeCreate, afterCreate,...).
+    - custom events: Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. See example below.  
 
-    - return: the controller object.
-
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-   ################REPLACE THIS WITH THE NEW BEHAVIOUR############## to be executed AFTER the REST service call has been processed (note: if functions has to be called before the rest call, just add a javascript statement before the call to the rest service. This param is only intended for functions to be executed after). format: `{create:[functionOK, functionError], read:[...], update:[...], delete:[...]}`.################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
-################REPLACE THIS WITH THE NEW BEHAVIOUR##############
+  - return: the controller object.
 
 - **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
 
@@ -183,5 +175,22 @@ This time, use only javascript to extend and configure controller (instead of da
     uncheck(){...}
   })
   .configure('services/general')  
+</script>
+```
+
+
+Override an existing method (delete in the backend) with your own functionality
+```html
+<!-- call a custom function-->
+<div data-model="friends" data-provider="people/friends">
+  <p>{{name}} <button onclick="{{secureDelete()}}">delete</button></p>
+</div>
+<script>
+  ir.controller('friends').secureDelete=function(){
+    let ok=confirm('Are you sure')
+    if(ok){
+      this.delete().then (alert('deleted succesfully'))
+    }
+  }
 </script>
 ```
