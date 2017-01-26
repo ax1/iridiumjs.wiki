@@ -27,6 +27,7 @@ This notation can be inserted inside the html and in the tags properties as well
 |{{$localStorage:p1}}|   get data from locaStorage
 |<input value="{{p1}}"| In forms, the property to bind with the model, and therefore, changes in that element will be automatically updated in the page
 
+> Note: for HTML boolean properties (autofocus checked ....) the notation is the same. simply put `checked="{{checked}}"` where {{checked}} (property or funtion) should be true or false. The output will be either `checked` or ``(void).
 
 ### Examples:
 
@@ -93,6 +94,19 @@ This notation can be inserted inside the html and in the tags properties as well
   ir.controller('cups').showCoffeeWarning=function(){
     if (if this.model.get("total")>3) return ""
     else return "hidden"
+  }
+</script>
+```
+
+```html
+<!-- add a boolean property-->
+<form data-model="article-edit">
+  <input name="title" autofocus="{{isNew()}}" value="{{title}}"/>
+</div>
+<script>
+  ir.controller('article-edit').isNew=function(){
+    if (this.model.get('title')) return true
+    else return false
   }
 </script>
 ```
