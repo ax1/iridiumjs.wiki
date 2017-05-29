@@ -13,9 +13,12 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 
 The controller object most useful methods and properties are:
 
+- **add(key,value)**. [ONLY FOR ARRAY RESOURCES] Add an element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). Another option is to create a function to call controller.model.add(key,value).
+
+
 - **configure(urlOrObject [,options] [,customMethods]):** configure the controller with the url or service to synchronize data. When configuring, first retrieve data from the server and then call the Template to insert the data into the web page. The configure call is usually added in the same page containing the template. This configure call can be omitted if you configure the service by using the [data-provider](reference-html-data-provider) tag in the template.
 
-  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses.
+  -  param urlOrObject: the url address of a REST service. A javascript object or array can also be used as source of data. To allow offline mode and temporary data, the localStorage and sessionStorage can also be used as url addresses. valid examples are `'items/5791'` or `'{"name":"Jebediah"}'` (JSON) or `{name:'Jebediah'}` (object).
 
   - (optional) param options: list of custom options for that controller. If two options or more, separate them with an space character. Allowed options are:
     - `autorefresh`: update automatically the content from the server every 1 second. This option is useful when not using webSockets and the content must be refreshing continuously.
@@ -24,33 +27,38 @@ The controller object most useful methods and properties are:
 
   - (optional) param customMethods: an object containing a set of custom functions for the controller. See the `controller.extend()` method.
 
--**extend(customMethods):** increase the functionality of the controller by adding new methods. These methods can be called later from the controller or from the view (i.e: `<button onclick='{{executeAll()}}'>execute</button>`). These methods have the `this` element referenced to the controller.
-
-  -param customMethods: Two kind of functions can be declared:
-
-    - custom functionality: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden. Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this` variable (but the controller could be get from ir.controller if needed).
-
-    - custom events: Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. See example below.  
-
-  - return: the controller object.
-
-- **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
 
 - **create(), read(), update(), delete()**. Internal methods of the controller to perform REST calls. create=POST, read=GET, update=PUT, delete=DELETE.
 
-- **add(key,value)**. [ONLY FOR ARRAY RESOURCES] Add an element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). Another option is to create a function to call controller.model.add(k,v)
 
-- **remove(element)**. [ONLY FOR ARRAY RESOURCES] Delete the element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). This method is intended to perform delete operations and discard them without side effects. The `element` parameter can be either the related object in the model `<div>{{prop}}</div> `, or a child tag `<div>{{prop}} <button onclick="{{remove(this){{}}">remove</button></div>`.
+- **extend(customFunctions):** increase the functionality of the controller by adding new methods. These methods can be called later from the controller or from the view (i.e: `<button onclick='{{executeAll()}}'>execute</button>`). These methods have the `this` element referenced to the controller.
+
+  - param customFunctions: Object containing one or more functions.Two kind of functions can be declared:
+
+    - custom functions: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden by default (use custom* naming methods to override built-in functions). Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this===controller` (but the controller could be get from ir.controller if needed!).
+
+    - custom 'methods': Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. The only requirement is that the functionName must start with *custom* word.
+
+      Example: if we define a customUpdate() function and we call {{update()}}, the controller will call customUpdate(). See more examples below.
+
+  - return: the controller object.
+
+
+- **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
 
 - **paint()**. Call the view (only that view and related subscriptors) to be repainted again, even if no changes in the model. This method should not be called typically because the controller calls repaint when needed. But sometimes (i.e.: when changing data directly into the `model._obj` or when creating new html elements in the view, on custom events, etc) it is handy to repaint the view.
 
+
+- **remove(element)**. [ONLY FOR ARRAY RESOURCES] Delete the element (in the model and therefore in the view), BUT NOT in the server. If server must be finally updated, call update() method (or use `autosave` in the [data-options](reference-html-data-options) attribute). This method is intended to perform delete operations and discard them without side effects. The `element` parameter can be either the related object in the model `<div>{{prop}}</div> `, or a child tag `<div>{{prop}} <button onclick="{{remove(this){{}}">remove</button></div>`.
+
+
 - **_destroy()**. Delete the controller and all the related bindings (models, events...). This is a private method and in 99,99% of the cases, it should not be invoked. This method is automatically called when a new page is loading a template, in the same container that hosted a previous template, and therefore the template, controller, and model must be cleared properly.
 
-- **{customFunction}()**. Custom functions can also be added directly to the controller.`ir.controller(name).customFunction=function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customFunction('hi')}} or directly in javascript code.
+- **{customFunction}()**. Custom functions can also be added directly to the controller: `ir.controller(name).customFunction=function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customFunction('hi')}} or directly in javascript code. Depending of your javascript style, you may want to add functions this way or by using the extend() method. The name of the function can be whatever you want (note that if you use '**custom***Read' or other bulit-in method name you are overriding the default functionality)
 
 ## Examples
 
- Create a page to be processed in the client side. Note that only the custom functions you really need are implemented. Note also that you can use a different function depending on a success response from the server, or if an error is retrieved.
+ Create a page to be processed in the client side. Note that only one ad-hoc function is implemented, because update() and delete() are the default ones. Note also that you can use a different. Depending on your javascript skills and flavours you can use normal functions, arrow functions or promises-async/await.
 
 
 ```html
@@ -63,19 +71,12 @@ The controller object most useful methods and properties are:
  </div>
 
  <script>
-     ir.controller("car21").configure("services/cars/21",
-       {
-         update:[
-           function(controller){alert("updated");window.history.back();},
-           function(controller){alert("error");}
-         ],
-         delete:[
-           function(){alert("the item was deleted");window.history.back();},
-           function(){alert("error");}
-         ]
-         //create and read could also be implemented
+     ir.controller("car21").configure("services/cars/21")
+     ir.controller("car21").checkBefore=function(){
+       if (this.model.get("type")==="ferrari"){
+         throw "you cannot delete this type of car"
        }
-     );
+     }
  </script>
 ```
 
@@ -156,7 +157,7 @@ Add several custom functions by using extend. They can also be declared by using
 </script>
 ```
 
-This time, use only javascript to extend and configure controller (instead of data-provider attributes)
+This time, use only javascript to extend and configure controller (instead of data-provider attribute)
 ```html
 <!-- call a custom function-->
 <div data-model="car21">
@@ -182,14 +183,36 @@ This time, use only javascript to extend and configure controller (instead of da
 Override an existing method (delete in the backend) with your own functionality
 ```html
 <!-- call a custom function-->
-<div data-model="friends" data-provider="people/friends">
+<div data-model="friend" data-provider="people/friend/12">
   <p>{{name}} <button onclick="{{secureDelete()}}">delete</button></p>
 </div>
 <script>
-  ir.controller('friends').secureDelete=function(){
+  ir.controller('friend').secureDelete=function(){
     let ok=confirm('Are you sure')
     if(ok){
-      this.delete().then (alert('deleted succesfully'))
+      this.delete().then (alert('deleted successfully'))
+    }
+  }
+</script>
+```
+
+
+ASYNC/AWAIT: This is how you should write methods from 2017. Override an existing method (delete in the backend) with your own functionality. Try catch is also added to keep full control on exceptions.
+```html
+<!-- call a custom function-->
+<div data-model="friend" data-provider="people/friend/12">
+  <p>{{name}} <button onclick="{{secureDelete()}}">delete</button></p>
+</div>
+<script>
+  ir.controller('friend').secureDelete = async function(){
+    try{
+      let ok=confirm('Are you sure')
+      if(ok){
+        await this.delete()
+        alert('deleted successfully')
+      }
+    }catch(err){
+      console.error(err)
     }
   }
 </script>
