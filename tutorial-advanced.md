@@ -63,3 +63,17 @@ ir.controller('my-data').configure('services/data/{{user-summary:id}}');
 var user=ir.getQueryString();
 ir.controller('my-data').configure('services/data/'+user);
 ```
+
+## Piping, prettify variables
+
+This is really useful when the variable to be displayed must be post-processed, by keeping the variable inmutable. Check [pipes](reference-html-pipe)
+
+```html
+<!-- basic usage, format a date -->
+<div data-model="mission" data-provider="mission/last">
+  <p>{{timestamp|toDate}}</p>
+</div>
+<script>
+  ir.controller("mission").toDate = function(value) { return new Date(value).toLocaleDateString() }
+</script>
+```

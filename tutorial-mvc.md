@@ -8,15 +8,15 @@ Let's explain these concepts:
 
 #### When developing the application:
 
-* **Model**. Javascript empty object (skeleton of data). Example: var model={id:, user:"", age:}. Definition of a data structure. This is the equivalent of a java class or a c++ struct.
+* **Model**. Javascript empty object (skeleton of data). Example: var model = {id: 383750, user: "", age: 21}. Definition of a data structure. This is the equivalent of a java class or a c++ struct.
 
-* **Template (view)**. HTML structure containing custom attributes and expressions , to allow loading, displaying and saving data with the server.
+* **Template (view)**. HTML structure containing custom attributes and expressions, to allow loading, displaying and saving data with the server.
 
 * **Controller**. Javascript code to load data from the server to the model, and save new/updated data from the view, to the model, and then (if requested) to the server. The controller can also contain custom methods, or even override the defaults methods. The default controller has some pre-set methods to allow CRUD operations (create a resource, read, update and delete).
 
 #### When running the application:
 
-* **Model**. Javascript object loaded with real content. Example: var model={id:1188, user:"frank", age:33}.
+* **Model**. Javascript object loaded with real content. Example: var model = {id: 1188, user: "frank", age: 33}.
 
 * **View**. The HTML template processed, with real content loaded from the model and synchronized with it.
 
@@ -56,7 +56,8 @@ var relatedItems=[
 
 ### Step 2: create the templates(s) (HTML):
 
-We have typed the following templates, the variables inside "{{}}" belongs to fields in their related models. Please note the **'data-model' attribute**. This name is the same for the model, the controller and the template. A translation function t(key) is also provided to demonstrate that the template can contain not only data from the model but also execute some functions.
+We have typed the following templates, the variables inside "{{}}" belongs to fields in their related models. Please note the **'data-model' attribute**. This name is the same for the model, the controller and the template. A translation function t(key) is also provided  
+as a pipe to demonstrate that the template can contain not only data from the model but also execute some functions.  
 
 
 ```html
@@ -169,7 +170,7 @@ The {{variable}} inside a template takes data from his model, except but the tem
 
 ## Getting data from other models
 
-When you need to get data from another model different than the current one, you can use the {{anotherModel:key}} syntax. You can also get data from useful objects as qeryString or sessionStorage. See [reference-html-brackets] for more details.
+When you need to get data from another model different than the current one, you can use the {{anotherModel:key}} syntax. You can also get data from useful objects as queryString or sessionStorage. See [reference-html-brackets] for more details.
 
 ```html
 <div data-model="details-{{queryString:id}}">
@@ -177,4 +178,3 @@ When you need to get data from another model different than the current one, you
     <div><img src='{{resources:imageURL}}'/></div>
 </div>
 ```
- 

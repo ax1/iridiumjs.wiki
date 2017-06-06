@@ -6,6 +6,7 @@
 - [Routing](tutorial-routing)
 - [MVC](tutorial-mvc)
 - [Events](tutorial-events)
+- [Lists, sort, filter](tutorial-lists)
 - [Security](tutorial-security)
 - [Internationalization](tutorial-i18n)
 - [Demo](tutorial-demo)
@@ -22,8 +23,10 @@
 
 * #### html templating
   * [data-bind](reference-html-data-bind)
+  * [data-index](reference-html-data-index)
   * [data-model](reference-html-data-model)
   * [data-options](reference-html-data-options)
+  * [data-pipe](reference-html-data-pipe)
   * [data-provider](reference-html-data-provider)
   * [{{}} notation](reference-html-brackets)
   * [templates summary](reference-html-templates)

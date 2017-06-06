@@ -1,4 +1,4 @@
-# Events. Interact with the server
+# Events. Synchronize with server, change data, user actions.
 
 In this chapter you will learn:
 
@@ -16,8 +16,6 @@ Depending on your skills and your preferences:
 This library already performs some standard events built-in, so there is no need to type custom code to manage the data in the template.
 
 ```html
-
-
 <div data-model="details">
     <div><input name="name" value="{{name}}"</span></div>
     <div><button onclick="{{update()}}">save</button></div>
@@ -33,8 +31,6 @@ Example:
 
 
 ```html
-
-
 <!-- update a custom object-->
  <div data-model="cars" data-provider="services/cars">
     <div>
@@ -58,8 +54,6 @@ The iridium library can be used as a standard library so you can type javascript
 
 
 ```html
-
-
  <!-- custom function to update another data by using iridium -->
   <div data-model="cars" data-provider="services/cars">
      <div>
@@ -85,8 +79,6 @@ But, what happens if we want to update favorites directly in the server?. Let's 
 
 
 ```javascript
-
-
   //--update in the view and in the server --//
    function addToFavorites(name){
      //update the model favorites, iridium will update that view
@@ -100,8 +92,6 @@ But, what happens if we want to update favorites directly in the server?. Let's 
    A last step, wait to the server response
 
 ```javascript
-
-
    <!-- update in the view and in the server, wait for response -->
     function addToFavorites(name){
       //update the model favorites, iridium will update that view
@@ -128,8 +118,6 @@ Before deleting, a double-check method is executed.
 
 
 ```html
-
-
 <div data-model="car21" data-provider="services/cars/21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
@@ -142,12 +130,10 @@ Before deleting, a double-check method is executed.
 
 ## Configuring events: the javascript way
 
-All the javascript functions are added when configuring the controller. For each REST operation, you can implement the ok method, the error method or neither of them (undefined). Note that the custom functions have the controller object available as parameter, and therefore, the model object as well.
+All the javascript functions can be added when configuring the controller, or by using the extend() method. Note that the custom functions have the controller object available as parameter, and therefore, the model object as well. If the 'custom' word is prefixed to the function name, this will override the default built in function, but you can still use the built-in name in the template.
 
 
 ```html
-
-
 <div data-model="car21" data-provider="services/cars/21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
@@ -155,19 +141,17 @@ All the javascript functions are added when configuring the controller. For each
     <button onclick="if(checkBefore()){{delete()}}">delete</button>
   </p>
 </div>
-
 <script>
+    function checkBefore(){
+      //do whatever
+      //this function could be also been replaced by a customDelete() function.
+    }
     ir.controller("car21").configure("services/cars/21",
       {
-        update:[
-          function(controller){alert("updated");window.history.back();},
-          function(controller){alert("error");}
-        ],
-        delete:[
-          function(){alert("the item was deleted");window.history.back();},
-          function(){alert("error");}
-        ]
-        //create and read could also be implemented
+        async customUpdate(){
+          try{await this.update();alert("updated")}
+          catch(err){alert("error")}
+        }
       }
     );
 </script>
@@ -191,7 +175,7 @@ For special cases, you can attach custom functions to controllers (even if they 
 
 ## Real time built-in features. load and save data automatically.
 
-While adding custom events is as easy as playing tic-tac-toe, some code or configuration must be written. This time is the best resource for a developer so why not to save your time by allowing to configure real time events just with few keywords.
+While adding custom events is as easy as playing tic-tac-toe, some code or configuration must be written. This programming time is the most valuable and scarce resource for a developer, so why not to save your time by allowing to configure real time events just with few keywords.
 
 `autorefresh` and `autosave` are two options that may be useful for you, when the app must respond to changes quickly.
 
@@ -222,6 +206,8 @@ the controller object will configure the url and the options-->
    <p>bid timeout: {{time}}</p>
  </div>
  <script>
-  ir.controller("car21").configure("services/cars/21",null,"autosave autorefresh"));
+  ir.controller("car21").configure("services/cars/21","autosave autorefresh"));
  </script>
 ```
+
+> Tons of examples about customizing the controller with functions can be found at [controller](reference-js-controller)
