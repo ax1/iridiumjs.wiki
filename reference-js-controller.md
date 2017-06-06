@@ -7,7 +7,7 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 
 ### ir.controller (name)
 
-- param name: the name of the controller=view(template)=model
+- param name: the name of the controller = view (template) = model
 
 - returns: a controller object, containing the model and the methods to perform REST calls against the server.
 
@@ -31,20 +31,26 @@ The controller object most useful methods and properties are:
 - **create(), read(), update(), delete()**. Internal methods of the controller to perform REST calls. create=POST, read=GET, update=PUT, delete=DELETE.
 
 
-- **extend(customFunctions):** increase the functionality of the controller by adding new methods. These methods can be called later from the controller or from the view (i.e: `<button onclick='{{executeAll()}}'>execute</button>`). These methods have the `this` element referenced to the controller.
+- **extend(customFunctions):** increase the functionality of the controller by adding new methods. These methods can be called later from the controller or from the view (i.e: `<button onclick='{{executeAll()}}'>execute</button>`). Inside these methods, the implicit `this` object is referenced to the controller. The extend method should be invoked before the configure()
 
   - param customFunctions: Object containing one or more functions.Two kind of functions can be declared:
 
-    - custom functions: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden by default (use custom* naming methods to override built-in functions). Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this===controller` (but the controller could be get from ir.controller if needed!).
+    - custom functions: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden by default (use custom* naming methods to override built-in functions). Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this === controller` (but the controller could be get from ir.controller if needed!).
 
     - custom 'methods': Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. The only requirement is that the functionName must start with *custom* word.
 
       Example: if we define a customUpdate() function and we call {{update()}}, the controller will call customUpdate(). See more examples below.
 
+      Example: if we define a customBeforeUpdate() and a customAfterUpdate() function, instead of a customUpdate(), and we call {{update()}}, the controller will call beforeUpdate->update(the standard)->afterUpdate.
+
   - return: the controller object.
 
 
 - **model**. The container of the real data to be exchanged. This object is generally not useful since the library already process internally the changes in the model.
+
+- **view**. The  HTML element container of the template. When the template is not initialized, view = template.  This is useful when dealing with arrays, since the elements are recreated (yet) and sometimes we need to get a subelement by using selectors, retrieving the container element is faster than looking for it (by using querySelector(...controller.name)).
+
+- **subscriptions**. Useful only for debugging. External elements subscribed to another model. `{{cars:name}}`, this syntax asks for a variable from an (not the current) external model, so this would be displayed if inspecting the subscriptions object.
 
 - **paint()**. Call the view (only that view and related subscriptors) to be repainted again, even if no changes in the model. This method should not be called typically because the controller calls repaint when needed. But sometimes (i.e.: when changing data directly into the `model._obj` or when creating new html elements in the view, on custom events, etc) it is handy to repaint the view.
 
@@ -55,6 +61,29 @@ The controller object most useful methods and properties are:
 - **_destroy()**. Delete the controller and all the related bindings (models, events...). This is a private method and in 99,99% of the cases, it should not be invoked. This method is automatically called when a new page is loading a template, in the same container that hosted a previous template, and therefore the template, controller, and model must be cleared properly.
 
 - **{customFunction}()**. Custom functions can also be added directly to the controller: `ir.controller(name).customFunction=function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customFunction('hi')}} or directly in javascript code. Depending of your javascript style, you may want to add functions this way or by using the extend() method. The name of the function can be whatever you want (note that if you use '**custom***Read' or other bulit-in method name you are overriding the default functionality)
+
+## Important note
+
+When developing an application, one controller can be called several times. Instead or repeating ir.controller(name)... you can alias
+the controller inside a module or a IIFE function.
+
+```javascript
+// instead of ...
+ir.controller('cars').customize =  function() {...}
+ir.controller('cars').repair = function() {...}
+ir.controller('cars').onNew = function(event) {...}
+
+// too many functions, we can improve readability by aliasing the controller
+// also we add it as a module to encapsulate all the variables
+// no exports because other modules can always access the controller by using ir.controller('name')
+
+const cars = ir.controller('cars')
+cars.customize =  function() {...}
+cars.repair = function() {...}
+cars.onNew = function(event) {...}
+
+```
+
 
 ## Examples
 
@@ -131,11 +160,11 @@ Add a custom function. This function can later be called by a button.
 <div data-model="car21" data-provider="services/cars/21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
-    <button onclick="{{general:delete()}}">delete</button>
+    <button onclick="{{general:check()}}">delete</button>
   </p>
 </div>
 <script>
-  ir.controller('general').check=function(){/*do whatever*/}
+  ir.controller('general').check = function(){/*do whatever*/}
 </script>
 ```
 
@@ -146,13 +175,13 @@ Add several custom functions by using extend. They can also be declared by using
 <div data-model="car21" data-provider="services/cars/21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
-    <button onclick="{{general:delete()}}">delete</button>
+    <button onclick="{{general:check()}}">delete</button>
   </p>
 </div>
 <script>
   ir.controller('general').extend({
-    check(){...},
-    uncheck(){...}
+    check() {...},
+    uncheck() {...}
   })
 </script>
 ```
@@ -163,7 +192,7 @@ This time, use only javascript to extend and configure controller (instead of da
 <div data-model="car21">
   <p>change name: <input name="carName" value="{{name}}"/></p>
   <p>
-    <button onclick="{{general:delete()}}">delete</button>
+    <button onclick="{{general:check()}}">delete</button>
   </p>
 </div>
 <script>
