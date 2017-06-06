@@ -37,11 +37,9 @@ The controller object most useful methods and properties are:
 
     - custom functions: Executed when called from the template-view or directly from your javascript code. The function can be a normal function, closure, callback, promise, async function... no restrictions on type. You cannot override any existing function in the controller. For instance, extending the controller with a read() method would override the built-in read() method, so this is forbidden by default (use custom* naming methods to override built-in functions). Example `{prettify(el){return el.toUpperCase()}}`. A minor note, if you declare the function as an ES6 arrow function, you lose the `this === controller` (but the controller could be get from ir.controller if needed!).
 
-    - custom 'methods': Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. The only requirement is that the functionName must start with *custom* word.
+    - custom 'methods': Override the default REST methods. For instance, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend. The only requirement is that the functionName must start with *custom* word. You can then perform actions before the standard call and/or after the standard call (or even not to use the standard call at all, that depends on your needs).
 
       Example: if we define a customUpdate() function and we call {{update()}}, the controller will call customUpdate(). See more examples below.
-
-      Example: if we define a customBeforeUpdate() and a customAfterUpdate() function, instead of a customUpdate(), and we call {{update()}}, the controller will call beforeUpdate->update(the standard)->afterUpdate.
 
   - return: the controller object.
 
@@ -60,7 +58,7 @@ The controller object most useful methods and properties are:
 
 - **_destroy()**. Delete the controller and all the related bindings (models, events...). This is a private method and in 99,99% of the cases, it should not be invoked. This method is automatically called when a new page is loading a template, in the same container that hosted a previous template, and therefore the template, controller, and model must be cleared properly.
 
-- **{customFunction}()**. Custom functions can also be added directly to the controller: `ir.controller(name).customFunction=function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customFunction('hi')}} or directly in javascript code. Depending of your javascript style, you may want to add functions this way or by using the extend() method. The name of the function can be whatever you want (note that if you use '**custom***Read' or other bulit-in method name you are overriding the default functionality)
+- **{customFunction}()**. Custom functions can also be added directly to the controller: `ir.controller(name).customFunction = function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customFunction('hi')}} or directly in javascript code. Depending of your javascript style, you may want to add functions this way or by using the extend() method. The name of the function can be whatever you want (note that if you use '**custom***Read' or other bulit-in method name you are overriding the default functionality)
 
 ## Important note
 
@@ -225,17 +223,33 @@ Override an existing method (delete in the backend) with your own functionality
 </script>
 ```
 
+Override an existing method (delete in the backend) with your own functionality,
+but this time, use the standard call name in the template. Note the `{{delete()}}`
+```html
+<!-- call a custom function-->
+<div data-model="friend" data-provider="people/friend/12">
+  <p>{{name}} <button onclick="{{delete()}}">delete</button></p>
+</div>
+<script>
+  ir.controller('friend').customDelete=function(){
+    let ok=confirm('Are you sure')
+    if(ok){
+      this.delete().then (alert('deleted successfully'))
+    }
+  }
+</script>
+```
 
 ASYNC/AWAIT: This is how you should write methods from 2017. Override an existing method (delete in the backend) with your own functionality. Try catch is also added to keep full control on exceptions.
 ```html
 <!-- call a custom function-->
 <div data-model="friend" data-provider="people/friend/12">
-  <p>{{name}} <button onclick="{{secureDelete()}}">delete</button></p>
+  <p>{{name}} <button onclick="{{delete()}}">delete</button></p>
 </div>
 <script>
-  ir.controller('friend').secureDelete = async function(){
+  ir.controller('friend').customDelete = async function() {
     try{
-      let ok=confirm('Are you sure')
+      let ok = confirm('Are you sure')
       if(ok){
         await this.delete()
         alert('deleted successfully')
