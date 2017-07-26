@@ -16,6 +16,7 @@
 
 * #### html routing
   * [data-container](reference-html-data-container)
+  * [data-load](reference-html-data-load)
   * [data-event](reference-html-data-event)
   * [data-target](reference-html-data-target)
   * [href](reference-html-href)

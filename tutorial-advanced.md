@@ -10,7 +10,7 @@ When the library is loaded, there are some javascript objects referencing to the
 * ir
 * $ir
 
-If you prefer to use your **own library name** , assign a new object to one of these library names, after the <script src="iridium.js"> tag.
+If you prefer to use your **own library name** , assign a new object to one of these library names, after the `<script src="iridium.js">` tag.
 
 ```html
 <html>

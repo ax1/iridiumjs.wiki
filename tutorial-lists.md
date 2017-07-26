@@ -26,7 +26,7 @@ ir.controller('books').sort=function(arr){return arr.sort()}
 
 ## Add a new element before displaying
 
-This is a common task when you are using <select> tags and you want to add a default value. Use the configure() customMethods parameter in the controller. With these methods you can do whatever to the model before or after the view is displayed.
+This is a common task when you are using `<select>` tags and you want to add a default value. Use the configure() customMethods parameter in the controller. With these methods you can do whatever to the model before or after the view is displayed.
 
 ```html
 <select data-model='cars-filters1'>
