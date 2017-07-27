@@ -4,6 +4,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 
 ## Routing features (attributes):
 * [data-container](reference-html-data-container), the default element to host a loaded page.
+* [data-load](reference-html-data-load), load several subpages into a parent page when loaded.
 * [data-event](reference-html-data-event), function to be executed after a page is loaded by clicking only this link.
 * [data-target](reference-html-data-target), css selector of the container to be the host of a loaded page.
 * [href](reference-html-href), a link to a page to be loaded when clicked.
