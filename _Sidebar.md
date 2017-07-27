@@ -42,7 +42,6 @@
 * #### javascript utils
   * [ajax](reference-js-ajax)
   * [ajaxForm](reference-js-ajaxForm)
-  * [formData](reference-js-formData)
   * [queryString](reference-js-queryString)
   * [load](reference-js-load)
   * [session](reference-js-session)

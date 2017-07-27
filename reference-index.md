@@ -43,7 +43,6 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 
 * [ajax](reference-js-ajax) , easiest way to execute a generic ajax call.
 * [ajaxForm](reference-js-ajaxForm) , call ajax request by passing just the form name.
-* [formData](reference-js-formData) , return the form parameters in JSON format.//TODO ANGEL check if jquery replacement, or change to formData()
 * [queryString](reference-js-queryString) , get the real querystring from the url in address bar.
 * [load](reference-js-load) , load an http page in background.
 * [session](reference-js-session) , manage some session data on the client side.
