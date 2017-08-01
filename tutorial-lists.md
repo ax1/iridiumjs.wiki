@@ -58,8 +58,26 @@ When creating the elements, a [data-index](reference-html-data-index) attribute 
 </div>
 <script>
   ir.controller('cars').firstCar = function(el) {
-    if (this.model.indexOf(el) === ) return 'best-car'
+    if (this.model.indexOf(el) === 0) return 'best-car'
     else return ''
+  }
+</script>
+```
+
+## Retrieve the model key of an item
+
+instead of getting the position of the item, the real key in the model can be also retrieved, so the function to be executed can be simpler. The syntax {{firstCar(0)}} is just a shorthand for {{firstCar({{0}})}}.
+
+```html
+<!--mark first car -->
+<div data-model="cars" data-provider='[{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}]'>
+  <p>
+    <a class="{{firstCar(0)}}" href="#/car-details/{{0.model}}">{{0.vendor}} {{0.model}}</a>
+  </p>
+</div>
+<script>
+  ir.controller('cars').firstCar = function(key) {
+    return key === '0' ? 'best-car' : ''
   }
 </script>
 ```
