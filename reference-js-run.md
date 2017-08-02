@@ -7,7 +7,7 @@ Given a function name, execute the function in a safe manner (instead of using t
 * functionName the function name to be executed
 * params [OPTIONAL] array of params to be used as input params
 * scope [OPTIONAL] The object to search for the function definition.if scope is not set, the global scope is used (window)
-* returns void
+* return: void
 
 
 ### Examples:

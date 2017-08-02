@@ -14,7 +14,7 @@ When a new page is requested, the address in the browser's location bar shows th
 
 ### ir.router(path)
 - param **path**: the relative path of the router. The part of the url address after the #/ element.
-- returns **router**: the router object for that path.
+- return **router**: the router object for that path.
 
 the router object contains the following methods:
 - **configure(function)**: custom function to be executed when requested the path. This function usually contains ir.load() to request subpages (for instance, when the requested page is, in fact, a set of different pages to be loaded), or ir.controller.paint() to refresh existing views (for instance, when clicking on filter data buttons).

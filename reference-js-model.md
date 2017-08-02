@@ -11,7 +11,7 @@ Note that this method is only a shortcut to ir.controller(name).model. Note also
 
 - param name: the name of the controller=view(template)=model
 
-- returns: a model, containing the real javascript object, and method to get and set values.
+- return: a model, containing the real javascript object, and method to get and set values.
 
 
 useful methods and properties:

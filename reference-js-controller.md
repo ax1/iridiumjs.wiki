@@ -9,7 +9,7 @@ Get a controller (MVC pattern). This object contains all the logic to retrieve d
 
 - param name: the name of the controller = view (template) = model
 
-- returns: a controller object, containing the model and the methods to perform REST calls against the server.
+- return: a controller object, containing the model and the methods to perform REST calls against the server.
 
 The controller object most useful methods and properties are:
 

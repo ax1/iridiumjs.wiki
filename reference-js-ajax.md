@@ -10,7 +10,7 @@ call a service asyncronously and returns a javascript [promise](https://develope
 
 **payload**: object containing parameters to be sent with the url
 
-**returns**: promise object
+**return**: promise object
 
 
 ### Examples
