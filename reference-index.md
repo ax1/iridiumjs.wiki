@@ -23,7 +23,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 
 ## main javascript object
 
-**ir**: the javascript object. This is the equivalent to $ in JQuery.
+**ir**: the javascript object containing the library functions.
 
 **iridium**: the same as **ir**. Use ir (faster to write) or iridium (to remind you the library name) as you like.
 

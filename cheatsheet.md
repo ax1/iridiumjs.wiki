@@ -4,7 +4,6 @@
 
 
 ```html
-<script src="http://code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="iridium/iridium.js"></script>
 <script>
     ir;//ir or iridium is the main object to work with

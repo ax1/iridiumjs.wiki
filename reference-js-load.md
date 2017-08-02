@@ -8,7 +8,7 @@ Load web content (full http pages, js pages, http snippets, etc...) into the cur
 
 **container**: CSS selector of the element to be the recipient of the content.
 
-**returns: promise**
+**return: promise**
 
 ### Examples
 
