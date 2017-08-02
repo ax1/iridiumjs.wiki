@@ -1,6 +1,5 @@
 # Model-View-Controller. Display, get, save data.
 
----
 
 [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) (mode-view-controller) pattern refers to separate data (Model), presentation of data (View), and flow/manage of data (Controller) whenever an application with user interface is created.
 
@@ -144,8 +143,6 @@ Call the methods the same way as getting data, by using the {{}} notation.
 </div>
 ```
 
-
----
 
 ## Complex templates
 

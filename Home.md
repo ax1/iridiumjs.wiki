@@ -1,7 +1,5 @@
 # **IRIDIUM.JS** #
 
-***
-
 ## INTRODUCTION
 
 Create web applications by using **html, css and javascript**. No extra knowledge is required. No ninja skills are required.
@@ -17,7 +15,6 @@ This Javascript library is strongly oriented to these concepts:
 * **HTML attributes and syntax**, **instead of** typing lots of **javascript** code. Example:  `<p>{{userName}}</p>` will display the real user name, loaded from a REST call
 * **the server doesn't create any HTML, it is just a [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) API**. This allows to separate front-end developers (HTML5+CSS+JS) from back-end developers (PHP, JAVA, .NET, NODE, RUBY , PYTHON...)
 
-***
 
 ## FEATURES
 
@@ -30,7 +27,6 @@ This Javascript library is strongly oriented to these concepts:
 * **built-in authentication**, all the rest calls can be secured, just call the ir.security, the first time.
 * **multiscope**, the templates can use data from its own model or from other models.
 
-***
 
 ## USAGE
 
@@ -59,21 +55,15 @@ Then, you can either add special attributes to the html tags, or use the javascr
 </script>
 ```
 
-***
 
 ## CHEAT SHEET
 
-
 For a quick review of features, please check the  [cheat sheet](cheatsheet)
-
-***
 
 ## API REFERENCE
 
-
 Detailed documentation, and list of available attributes, objects can be found [here](reference-index)
 
-***
 
 ## TUTORIAL
 

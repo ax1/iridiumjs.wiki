@@ -84,7 +84,6 @@ Finally, for very special cases, when you want all the links to an url behave si
 <a href="details.html" data-target="#details" data-event="customFunction">custom link</a>
 ```
 
-***
 
 ## Sending parameters to routers
 

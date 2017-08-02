@@ -17,7 +17,6 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 * [variables:'{{}}' notation](reference-html-brackets), add dynamically loaded data to html elements.
 * [templates summary](reference-html-templates), examples of different ways to implement templates.
 
----
 
 # iridium JAVASCRIPT
 

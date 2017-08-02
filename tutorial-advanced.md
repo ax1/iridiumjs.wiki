@@ -1,6 +1,5 @@
 # TIPS & TRICKS
 
----
 
 ## Use your favourite name for the library
 
@@ -20,7 +19,6 @@ If you prefer to use your **own library name** , assign a new object to one of t
     </head>
 </html>
 ```
----
 
 
 ## Use your favourite tag syntax for the library
@@ -37,13 +35,11 @@ Just create `iridiumStartTag='<?'`; and `iridiumEndTag='?>'`; variables before l
 <script src="iridium.js"></script>
 ```
 
----
 
 ## Customize log layer
 
 A default log layer is provided with the library. You can replace it by using your own layer. Just add `<div id="layer-log" style=""></div>` to your web page.
 
----
 
 ## Dynamic URLs in controllers & routers
 
