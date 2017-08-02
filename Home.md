@@ -37,12 +37,13 @@ This Javascript library is strongly oriented to these concepts:
 JUST insert into your html page the location of the latest iridium version.
 
 ```html
-<script src="iridium/iridium.js"></script>
+<script src="http://angelrego.github.io/iridiumjs/versions/iridium-latest.min.js"></script>
 ```
 or alternatively you can download the iridium javascript file to your local project folder.
 
 ```html
-<script src="http://angelrego.github.io/iridiumjs/versions/iridium-latest.min.js"></script>
+<script src="iridium/iridium.js"></script>
+```
 
 Then, you can either add special attributes to the html tags, or use the javascript object *iridium* or *ir*.
 
