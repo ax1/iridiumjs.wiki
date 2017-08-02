@@ -2,18 +2,18 @@
 
 ## INTRODUCTION
 
-Create web applications by using **html, css and javascript**. No extra knowledge is required. No ninja skills are required.
+Create web applications by using **html, css and javascript**. No extra knowledge or ninja skills are required.
 
-Don't use server technologies to render html data (PHP, JSF, GWT, CGI (sic)...). **This library is server independent**, so your html code will be portable. Just use the server as a data provider.
+Do not use server technologies to render html data (PHP, JSF, GWT, CGI (sic)...). **This library is server independent**, so your html code will be portable. Just use the server as a data provider.
 
-You will use the existing html tags and some HTML5 data-* attributes to create dynamic pages. No coffeescript, no typescript, no npm, bower, grunt, gulp, etc is needed (but it is also welcome). Learning curve?, if you know a little of html, css,javascript, and REST, **learning ALL the features takes one day** (half a day if you feel happy, and two hours if you are a ninja).
+The library use the existing html tags and some HTML5 `data-*` attributes to create dynamic pages. No coffeescript, no typescript, no npm, bower, grunt, gulp, etc is needed (but it is also welcome). Learning curve?, with some basic knowledge of html, css, javascript, and REST, **learning ALL the features takes one day**.
 
 
 This Javascript library is strongly oriented to these concepts:
 
 * **following Model View Controller ([MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)) pattern**. Models: the objects containing data, View: the html tags to display data, Controller: The code to manage data flow between the model an the view.
 * **HTML attributes and syntax**, **instead of** typing lots of **javascript** code. Example:  `<p>{{userName}}</p>` will display the real user name, loaded from a REST call
-* **the server doesn't create any HTML, it is just a [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) API**. This allows to separate front-end developers (HTML5+CSS+JS) from back-end developers (PHP, JAVA, .NET, NODE, RUBY , PYTHON...)
+* **the server does not create any HTML, it is just a [REST](https://en.wikipedia.org/wiki/Representational_state_transfer) API** for data. This allows to separate front-end developers (HTML5+CSS+JS) from back-end developers (PHP, JAVA, .NET, NODE, RUBY , PYTHON, GO, ...).
 
 
 ## FEATURES
@@ -35,13 +35,13 @@ JUST insert into your html page the location of the latest iridium version.
 ```html
 <script src="http://angelrego.github.io/iridiumjs/versions/iridium-latest.min.js"></script>
 ```
-or alternatively you can download the iridium javascript file to your local project folder.
+or, download the iridium javascript file to your local project folder.
 
 ```html
 <script src="iridium/iridium.js"></script>
 ```
 
-Then, you can either add special attributes to the html tags, or use the javascript object *iridium* or *ir*.
+Then, either add special attributes to the html tags, or use the javascript object *iridium* or *ir*.
 
 
 ```html
@@ -58,11 +58,11 @@ Then, you can either add special attributes to the html tags, or use the javascr
 
 ## CHEAT SHEET
 
-For a quick review of features, please check the  [cheat sheet](cheatsheet)
+For a quick review of features, please check the  [cheat sheet](cheatsheet).
 
 ## API REFERENCE
 
-Detailed documentation, and list of available attributes, objects can be found [here](reference-index)
+Detailed documentation, and list of available attributes, objects can be found [here](reference-index).
 
 
 ## TUTORIAL
@@ -77,5 +77,4 @@ Contents:
 * [Create an application from scratch. Demo](tutorial-demo).
 * [Advanced. Tips & tricks](tutorial-advanced)
 
-> Tip: the tutorial covers the most common scenarios.
-> First, finish the tutorial. Then go back to each page of the tutorial and check reference pages for every property learned. You will master the library!!!.
+> Tip: the tutorial covers the most common scenarios, so finishing the tutorial is recommended. Then, when developing a custom app, go directly to reference pages for every property learned (more options and lots of examples there). You will master the library!!!.
