@@ -2,29 +2,26 @@
 
 ## Use iridium ##
 
-
 ```html
 <script src="iridium/iridium.js"></script>
 <script>
-    ir;//ir or iridium is the main object to work with
+    ir // ir or iridium is the main object to work with
 </script>
 ```
 
 
-
 ## Routing-navigation ##
-
 
 ```html
 
 <a href="#/details.html?id=33" >open item 33</a>
-<div id=details></div>
+<div id="details"></div>
 ```
 
 
 ## Template ##
 
-### when model is an object with properties: ###
+### when model is an object with properties:
 
 
 ```html
@@ -36,7 +33,7 @@
 ```
 
 
-### when model is a list: ###
+### when model is a list:
 
 
 ```html
@@ -48,7 +45,7 @@
 ```
 
 
-### when model is a list of objects: ###
+### when model is a list of objects:
 
 
 ```html
@@ -63,20 +60,26 @@
 
 ## Controller ##
 
-### configure from javascript  ###
+### configure from javascript
 
 
 ```html
 
 <script>
-    ir.controller("details").configure(url);
-    ir.controller("details").configure(object);
-    ir.controller("details").configure(url,{create:[funcOK,funcError], read...update...delete...});
+    ir.controller("details1").configure(url)
+    ir.controller("details2").configure(object)
+    // if ad-hoc methods ar needed
+    //
+    //
+    ir.controller("details3")extend({
+      reset() { this.model.set(data, {}) },
+      prettyfy(name) { return `dear ${name}` }
+    }).configure(url)
 </script>
 ```
 
 
-### configure from html  ###
+### configure from html
 
 ```html
 
