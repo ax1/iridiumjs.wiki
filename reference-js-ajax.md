@@ -1,27 +1,40 @@
 # ajax()
 
-call a service asyncronously and returns a javascript [promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+Call a service asynchronously and return a javascript Promise with the content. The call is done by using the [fetch()](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) API.
 
-### ajax(url,[method],[payload]) returns promise
+### ajax(url [,options]) returns Promise
 
 **url**: relative or absolute url
 
-**method**: HTTP valid method:get post put delete ...
+**options**: http method, headers, payload, credentials, etc. See [fetch init](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch)
 
-**payload**: object containing parameters to be sent with the url
-
-**return**: promise object
+**returns**: Promise object. Depending on the content-type of the response, the returned response can be a string (when text/plain), an object (when application/json)...or even a blob.
 
 
-### Examples
+### Examples:
 
 ```javascript
-//get content from url
-ir.ajax('products/33AF81');
-//querystring is also allowed
-ir.ajax('products/33AF81?filter=monthly');
-//send params as an object
-ir.ajax('products/33AF81','get',{filter:'monthly'});
-//perform an action (callback) after the response has arrived
-ir.ajax('products/33AF81').then(function(){alert('arrived')});
+// get content from url
+ir.ajax('products/33AF81')
+
+// querystring is also allowed
+ir.ajax('products/33AF81?filter=monthly')
+
+// send a header token (useful for REST API calls)
+const headers = new Headers()
+headers.set('Authorization': token)
+ir.ajax('products/33AF81', { headers })
+
+// perform an action (callback) after the response has arrived
+ir.ajax('products/33AF81')
+  .then(text => alert(text))
+  .catch(e => console.error(e))
+
+// same as before but in async/await format
+try {
+  alert (await ir.ajax('products/33AF81'))
+} catch(e) {
+  console.log(e)
+}
+
 ```
