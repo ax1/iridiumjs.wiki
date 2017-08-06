@@ -17,8 +17,6 @@ This Javascript library is strongly oriented to these concepts:
 
 
 ## FEATURES
-
-* **set of generic utilities**, like ajaxForm (given a form name, send all parameters to a server via ajax) or security (keep authentication token between calls).
 * **load html pages on demand**, load pages from server, asynchronously and in background.
 * **routing**, load one or several pages, given a logic name, navigate by using logic links, etc.
 * **templating**, write your dynamic code inside the html itself.

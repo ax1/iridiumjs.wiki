@@ -29,7 +29,6 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 **[yourAlias]**: if you prefer to use your own alias, just add var yourAlias=ir, after the library is loaded.
 
 
-
 ## iridium  public variables and methods:
 
 ### Related to iridium:
@@ -42,7 +41,6 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 ### General purpose functions:
 
 * [ajax](reference-js-ajax) , easiest way to execute a generic ajax call.
-* [ajaxForm](reference-js-ajaxForm) , call ajax request by passing just the form name.
 * [queryString](reference-js-queryString) , get the real querystring from the url in address bar.
 * [load](reference-js-load) , load an http page in background.
 * [session](reference-js-session) , manage some session data on the client side.
