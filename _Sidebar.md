@@ -27,9 +27,9 @@
   * [data-index](reference-html-data-index)
   * [data-model](reference-html-data-model)
   * [data-options](reference-html-data-options)
-  * [data-pipe](reference-html-data-pipe)
   * [data-provider](reference-html-data-provider)
   * [{{}} notation](reference-html-brackets)
+  * [pipes](reference-html-pipe)
   * [templates summary](reference-html-templates)
 
 

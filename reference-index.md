@@ -15,6 +15,7 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 * [data-options](reference-html-data-options), autorefresh, autosave and some other handy options
 * [data-provider](reference-html-data-provider), URL (or object)of the REST service to create, read update delete (CRUD) resources.
 * [variables:'{{}}' notation](reference-html-brackets), add dynamically loaded data to html elements.
+* [pipes](reference-html-pipe), post-process data for filtering, formatting
 * [templates summary](reference-html-templates), examples of different ways to implement templates.
 
 
