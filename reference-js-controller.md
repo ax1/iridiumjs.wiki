@@ -38,7 +38,9 @@ The controller object most useful methods and properties are:
 
     To allow customize a REST method, two approaches can be implemented:
     - create a custom method and declare it in the template instead of the REST one. I.e.: `<button onclick="{{customUpdate()}}">`
-    -override the REST method: this is is handy when preprocessing/postprocessing the REST call is needed. The original `method` is still available as `_method()`. I.e.: `<button onclick="{{update()}}">`. Use case, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend.
+    - override the REST method: this is is handy when preprocessing/postprocessing the REST call is needed. The original `method` is still available as `_method()`. I.e.: `<button onclick="{{update()}}">`.
+
+    Use case, if before reading from backend and/or after reading we need to add our custom behavior, we just create a normal function, Inside that function we can call this.read() (or update delete...), so we could log data before reading or modify the model after reading from backend.
 
   - return: the controller object.
 
@@ -223,7 +225,7 @@ Override an existing method (delete in the backend) with your own functionality
 </script>
 ```
 
-Override an existing method (delete in the backend) with your own functionality,
+Override an existing method (delete in the backend),
 but this time, use the standard call name in the template. Note the `{{delete()}}`.
 Note that the default REST call is still available by using `_delete()`.
 
@@ -242,8 +244,9 @@ Note that the default REST call is still available by using `_delete()`.
 </script>
 ```
 
-ASYNC/AWAIT: This is how you should write methods from 2017.
-Override an existing method (delete in the backend) with your own functionality.
+async/await version (instead of the promise.then()):
+
+Override an existing method (delete in the backend).
 Try catch is also added to keep full control on exceptions.
 Note that the default REST call is still available by using `_delete()`.
 
