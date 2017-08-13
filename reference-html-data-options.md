@@ -18,9 +18,7 @@ Available options:
 
 - customArrayFunction: name of a function created by user, to return a new list of items, by keeping the original array unchanged. The function has to be defined in the controller. The input param is the array of items. This function should return a new array of items (the filtered or sorted array).
 
- Creating a function like this is very handy, for instance, in `<select>` tags, when the server returns a list of options and we want to filter another view based on the selected option.
-
-Note: if you want to add an item, for instance, when a tag is `<select>` and we need a first default `<option>` use the customMethods parameter in the ir.controller().configure() method. See [tutorial-lists]
+ Creating a function like this is very handy, for instance, in `<select>` tags, when the server returns a list of options and we want to filter another view based on the selected option. Additionally, if you want to add an item as the first default `<option>` the customArrayFunction can do that. See [tutorial-lists]
 
 ### Examples:
 

@@ -60,7 +60,7 @@ The pipe is just a normal function linked to the controller, taking the result o
  ```html
  <!-- items/cars returns a list of cars in json format, display only 'audi' models -->
  <!-- GET items/cars='[ { "vendor":"bmw", "model":"M3" }, { "vendor":"audi", "model":"A5" } ]' -->
- <div data-model="cars" data-options='onlyBMW' data-provider='[{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}]' >
+ <div data-model="cars" data-options='filterVendor' data-provider='[{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}]' >
    <p><a href="#/car-details/{{0.model}}">{{0.vendor}} {{0.model}}</a></p>
  </div>
  <script>

@@ -26,7 +26,25 @@ ir.controller('books').sort=function(arr){return arr.sort()}
 
 ## Add a new element before displaying
 
-This is a common task when you are using `<select>` tags and you want to add a default value. Use the configure() customMethods parameter in the controller. With these methods you can do whatever to the model before or after the view is displayed.
+This is a common task when you are using `<select>` tags and you want to add a default value.
+
+Two ways
+- use a pipe function in the data-options (simplest)
+- override the controller.read() method (more flexible)
+
+Add a pipe style function (the input is the array with the elements)
+```html
+<select data-model='cars-filters' onchange='{{cars:paint()}}' data-options="addDefault">
+  <option value='{{0.vendor}}'>{{0.vendor}}</option>
+</select>
+<script>
+  ir.controller('cars-filters').configure([{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}], null, {
+    addDefault(arr) {return [{"vendor":"none","model":""}, ...arr]}
+  })
+</script>
+```
+
+Override the read() REST parameter in the controller. Note the `_read()` in the function.
 
 ```html
 <select data-model='cars-filters1'>
@@ -34,8 +52,8 @@ This is a common task when you are using `<select>` tags and you want to add a d
 </select>
 <script>
 ir.controller('cars-filters1').configure([{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}], null, {
-  customRead(){
-    this.read().then(
+  read(){
+    this._read().then(
       function(){
         ir.controller('cars-filters1').model._obj.unshift({"vendor":"none","model":""})
         ir.controller('cars-filters1').paint()
