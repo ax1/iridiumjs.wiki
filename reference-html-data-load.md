@@ -2,9 +2,9 @@
 
 Load a page inside a container. Allow modularity on HTML pages.
 
-This attribute is very useful to create a complex page base on a set of small pages. It is like composing a page from other pages so the size of the resulting page can be very large while still manageable.
+This attribute is very useful to create a complex page based on a set of small pages. It is like composing a page from other pages so the size of the resulting page can be very large while still modular.
 
-To prevent dumb errors when developing, the attribute accepts either the `url` or the `#/url` (the format for routing urls).
+To prevent unwanted errors when developing, the attribute accepts either the `url` or the `#/url` (the format for routing urls).
 
 ## Examples:
 
