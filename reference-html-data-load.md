@@ -6,6 +6,12 @@ This attribute is very useful to create a complex page based on a set of small p
 
 To prevent unwanted errors when developing, the attribute accepts either the `url` or the `#/url` (the format for routing urls).
 
+| data-load  | Real URL   |
+|---|---|
+|''|https://acme.com/clients/index.html|
+|'test.html'|https://acme.com/clients/test.html|
+|'../test.html'|https://acme.com/clients/test.html|
+
 ## Examples:
 
 Add a child page when loading the main page
