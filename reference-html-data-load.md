@@ -9,12 +9,12 @@ To prevent unwanted errors when developing, the attribute accepts either the `ur
 | data-load  | Real URL   |
 |---|---|
 |(current page)|https://acme.com/clients/index.html|
-|'test.html'|https://acme.com/clients/test.html (same folder)|
-|'#/test.html'|https://acme.com/clients/test.html (idem, routing notation)|
-|'../test.html'|https://acme.com/test.html(relative url)|
-|'//test.html'|https://test.html(absolute URL, https inherited from base page)|
-|'//google.com'|https://google.com (external page, https inherited)|
-|'http://google.com'|http://google.com (exact URL, note http)|
+|test.html|https://acme.com/clients/test.html (same folder)|
+|#/test.html|https://acme.com/clients/test.html (idem, routing notation)|
+|../test.html|https://acme.com/test.html (relative url)|
+|//test.html|https://test.html (absolute URL, https inherited from base page)|
+|//google.com|https://google.com (external page, https inherited)|
+|http://google.com|http://google.com (exact URL, note http)|
 
 ## Examples:
 
