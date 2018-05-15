@@ -4,13 +4,17 @@ Load a page inside a container. Allow modularity on HTML pages.
 
 This attribute is very useful to create a complex page based on a set of small pages. It is like composing a page from other pages so the size of the resulting page can be very large while still modular.
 
-To prevent unwanted errors when developing, the attribute accepts either the `url` or the `#/url` (the format for routing urls).
+To prevent unwanted errors when developing, the attribute accepts either the `url` or the `#/url` (the format for routing URLs).
 
 | data-load  | Real URL   |
 |---|---|
-|''|https://acme.com/clients/index.html|
-|'test.html'|https://acme.com/clients/test.html|
-|'../test.html'|https://acme.com/clients/test.html|
+|(current page)|https://acme.com/clients/index.html|
+|'test.html'|https://acme.com/clients/test.html (same folder)|
+|'#/test.html'|https://acme.com/clients/test.html (idem, routing notation)|
+|'../test.html'|https://acme.com/test.html(relative url)|
+|'//test.html'|https://test.html(absolute URL, https inherited from base page)|
+|'//google.com'|https://google.com (external page, https inherited)|
+|'http://google.com'|http://google.com (exact URL, note http)|
 
 ## Examples:
 
