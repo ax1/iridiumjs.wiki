@@ -131,7 +131,7 @@ the controller object will configure the url and the options-->
    <p>bid timeout: {{time}}</p>
  </div>
  <script>
-  ir.controller("car21").configure("services/cars/21",null,"autosave autorefresh"));
+  ir.controller("car21").configure("services/cars/21","autosave autorefresh"));
  </script>
 ```
 
