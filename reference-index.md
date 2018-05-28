@@ -42,7 +42,8 @@ The HTML features can be split into ROUTING features and TEMPLATE features.
 ### General purpose functions:
 
 * [ajax](reference-js-ajax) , easiest way to execute a generic ajax call.
-* [queryString](reference-js-queryString) , get the real querystring from the url in address bar.
+* [event](reference-js-events) , generic publish/subscribe event system on top of DOM events.
 * [load](reference-js-load) , load an http page in background.
-* [session](reference-js-session) , manage some session data on the client side.
+* [queryString](reference-js-queryString) , get the real querystring from the url in address bar.
 * [run](reference-js-run) , safer alternative to eval().
+* [session](reference-js-session) , manage some session data on the client side.
