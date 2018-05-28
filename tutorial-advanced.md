@@ -73,3 +73,9 @@ This is really useful when the variable to be displayed must be post-processed, 
   ir.controller("mission").toDate = function(value) { return new Date(value).toLocaleDateString() }
 </script>
 ```
+
+## Using ES6 modules
+
+ES6 or ESM modules are implemented by major browsers. Since the modules dependencies are *statically* guessed when loading the module (and not in runtime), the ESM dependencies are loaded once (even if a dependency is requested many times). This is a nice feature for build tools because the build file contain only the features that will be requested (tree shaking), but it is not suitable in cases where the web app loads scripts (and pages with scripts) in runtime.
+
+The `<script type="module">` can be used to encapsulate variables (as a replacement of IIFE functions). But if code is inserted in subpages, the export and import keywords would collide if the subpage is loaded multiple times. If using current build systems like Webpack, a file with all the dependencies is generated, and it could be loaded in the index page, so when a subpage is requested, the code is already available as a module. But to maximize the dynamic loading of pages provided by Iridium, you should either use traditional script tags (type is not "module") or wait for browsers to implement dynamic [import()](https://github.com/tc39/proposal-dynamic-import) feature.
