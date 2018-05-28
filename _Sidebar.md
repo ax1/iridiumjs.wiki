@@ -41,7 +41,8 @@
 
 * #### javascript utils
   * [ajax](reference-js-ajax)
-  * [queryString](reference-js-queryString)
+  * [event](reference-js-ajax)
   * [load](reference-js-load)
+  * [queryString](reference-js-queryString)
+  * [run](reference-js-run)  
   * [session](reference-js-session)
-  * [run](reference-js-run)
