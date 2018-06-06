@@ -22,7 +22,7 @@ This notation can be inserted inside the html and in the tags properties as well
 |{{operation('hello')}}|      the method with a literal param  
 |{{operation(this,'hello')}}| the method with several params (only this or literal params)
 |{{(operation())}}.then(compare) or {{(operation())}};compare(lib)| execute method and chain to a normal javascript method with normal variables (this is the most powerful case because it allows to execute general code and access to whatever variables)
-|"{{operation(key)}}"| SPECIAL CASE: if key is found in the model, calculates the real key and set the KEY it as parameter. This is a shorthand for {{operation('{{0}}.status')}} i.e: {{operation(0.status)}} would execute controller.operation('3.status'). If the value is required instead of the key, use `pipes`
+|"{{operation(key)}}"| SPECIAL CASE: if key is found in the model, calculates the real key and set the KEY it as parameter. This is a shorthand for {{operation('{{0}}.status')}} i.e: {{operation(0.status)}} would execute controller.operation('3.status'). Useful for for array indexes. Note: if the value is required instead of the key, using `pipes` is simpler.
 |{{p1\|shrink\|capitalize}}|  pipes, execute some methods to display a modified p1 value
 |{{p1}}whatever{{p2}}|        concatenate brackets
 |{{otherModel:p1}}|           use data from a model different that the current one
