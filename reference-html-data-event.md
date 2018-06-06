@@ -5,7 +5,7 @@ Execute a CUSTOM function, when routing link `<a href="#/...">` is clicked. The 
 This property is only intended for very special cases, when requesting an URL must execute more code than the normal code.
 
 Use cases:
-* If the requested page contains its own html and js to be executed, just use <a href="#/..">
+* If the requested page contains its own html and js to be executed, just use `<a href="#/..">`
 * If the requested page must execute content based on url parameters, use the same as above. In the requested page you can get the querystring parameters by using templates `{{$queryString:param}}` or javascript `ir.queryString(key)`
 * If the requested page must execute the same code provided by you, add a function to your router constructor `ir.router(name, function)`
 * If the link you click on must also execute another function , only for that link, add the [data-event](reference-html-data-event) property to that link.
