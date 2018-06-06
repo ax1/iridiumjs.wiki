@@ -2,7 +2,7 @@
 
 Execute a CUSTOM function, when routing link `<a href="#/...">` is clicked. The function is executed AFTER the requested content is loaded.
 
-This property is only intended for very special cases, when requesting an URL must execute more code than the normal code.
+This property is only intended for very special cases, when requesting an URL must execute more code than the normal code, the code must be executed after loaded (if before,use onclick attribute or event), and the page to be loaded cannot be modified to add that code (because is an inmutable third party page or mantained by another person/team).
 
 Use cases:
 * If the requested page contains its own html and js to be executed, just use `<a href="#/..">`
