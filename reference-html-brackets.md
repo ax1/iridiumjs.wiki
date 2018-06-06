@@ -34,7 +34,7 @@ This notation can be inserted inside the html and in the tags properties as well
 
 
 > Note: for HTML boolean properties (autofocus checked ....) the notation is the same.
- simply put `checked="{{checked}}"` where {{checked}} (property or function) should be true or false.
+ Simply put `checked="{{checked}}"` where {{checked}} (property or function) should be true or false.
  The output will be either `checked` or ``(void).
 
 ### Examples:
