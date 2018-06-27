@@ -2,7 +2,11 @@
 
 ## Manage DOM and custom events with autocleaning
 
-Generic publish-subscribe pattern for HTML Elements. It can be also used for non HTML elements (generic event manager). The aim of this feature is to keep different pages to work without knowing each other implementation. In normal situations the first page must have a link to the second page (an import or using an API). By using `ir.event` model, the first page just fire events with data, and the second page will retrieve them.
+Generic publish-subscribe pattern for HTML Elements. It can be also used for non HTML elements (generic event manager). 
+
+> This is, by far, easier to use than costom events, RX or Observable technologies. You can program with async/await-promisesas usual, and then, when event driven is required, use `ir.event()`.
+
+The aim of this feature is to keep different pages to work without knowing each other implementation. In normal situations the first page must have a link to the second page (an import or using an API). By using `ir.event` model, the first page just fire events with data, and the second page will retrieve them.
 
 This model is compatible with the standard HTML events architecture. This is, normal events triggered to the document will also handled here.
 
@@ -13,14 +17,21 @@ The standard DOM event model can add a listener to an element, but if it the eve
 This object registers a generic listener so when event is fired, the listener guess the function to be executed.
 
 For DOM events, A CSS selector to target element is recommended because (the element is not really needed for the listener, but for the cleaning system):
+
 - when element is removed, the function listeners will be clean automatically (so create event and forget strategy instead of keeping references to functions).
-   - CSS string because if the DOM element were used as parameter, if element is removed from DOM, the element reference here would keep the element (and related events) alive and not garbage collected.
+- CSS string because if the DOM element were used as parameter, if element is removed from DOM, the element reference here would keep the element (and related events) alive and not garbage collected.
 
 
 ## API
 
-- **ir.event(name : string)** The object to manage events for that event name ( the topic)
-- **ir.event(name).publish()**
+```javascript
+/**
+ * Get the event object
+ * @param  {string} name  The topic to send receive data    
+ * @return {customEvent}  Object to pub/sub operations
+ */
+event(name) 
+```
 
 ```javascript
 /**
@@ -31,6 +42,7 @@ For DOM events, A CSS selector to target element is recommended because (the ele
  */
 publish(data, id)
 ```
+
 ```javascript
 /**
  * Subscribe to an event. When subscription is supposed to be permanent (i.e: created during window load and always active), the param ID can be discarded. For subscriptions that must be alive or destroyed during the lifetime of the window, the ID must be provided to perform autocleaning.
