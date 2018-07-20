@@ -29,3 +29,11 @@ When the application is running, the input tag is synchronized with the model, s
     <p>you are <span data-value="{{userName}}">mark nakamoto</span></p>
 </div>
 ```
+
+For a checkbox input, the procedure is the same. Use a boolean property in the checked attribute
+
+```html
+<div data-model="map-panel" data-provider="localStorage/iridium.panel" data-options="autosave">
+  <div><label> <input type="checkbox"  value="{{0.name}}" onchange='{{toggle(0.status)}}' checked="{{0.status}}">{{0.name}}</label></div>
+</div>
+``` 
