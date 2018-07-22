@@ -8,7 +8,7 @@ Generic publish-subscribe pattern for HTML Elements. It can be also used for non
 
 The aim of this feature is to keep different pages to work without knowing each other implementation. In normal situations the first page must have a link to the second page (an import or using an API). By using `ir.event` model, the first page just fire events with data, and the second page will retrieve them.
 
-This model **is compatible with the standard HTML events** architecture. This is, normal events triggered to the document will also handled here.
+This model **is compatible with the standard HTML events** architecture. This is, normal events triggered to the document will also be handled here.
 
 Useful for top-down events (not possible in normal DOM events), but also as replacement of bottom-up DOM events (bubbling)
 The custom event is attached to document, but it can flow until the target elements.
