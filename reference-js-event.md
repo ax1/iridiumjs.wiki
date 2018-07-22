@@ -18,7 +18,7 @@ This object registers a generic listener so when event is fired, the listener gu
 
 For DOM events, A CSS selector to target element is recommended because (the element is not really needed for the listener, but for the cleaning system):
 
-- when element is removed, the function **listeners will be clean automatically** (so create event and forget strategy instead of keeping references to functions).
+- when element is removed, the function **listeners will be cleaned automatically** (so create event and forget strategy instead of keeping references to functions).
 - CSS string instead of DOM element were used as parameter,because if element were removed from DOM, the element reference here would keep the element (and related events) alive and not garbage collected.
 
 
