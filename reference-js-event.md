@@ -85,6 +85,5 @@ ir.event('resource-changed').unsubscribe('#a')
 
 // Equivalent code in standard js event unsubscription (mandatory: the susbcr must be deleted by developer)
 const fn = function(){...} //the reference was set previously when created the subscription
-document.querySelector('#a')
- .removeEventListener('resource-changed', fn)
+document.querySelector('#a').removeEventListener('resource-changed', fn)
 ```
