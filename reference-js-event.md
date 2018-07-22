@@ -2,7 +2,7 @@
 
 ## Manage DOM and custom events with autocleaning
 
-Generic publish-subscribe pattern for HTML Elements. It can be also used for non HTML elements (generic event manager). 
+Generic publish-subscribe pattern for HTML Elements and for plain objects (generic event manager). 
 
 > This is, by far, easier to use than custom events, RX or Observable technologies. You can program with async/await-promises as usual, and then, when event driven is required, use `ir.event()`.
 
