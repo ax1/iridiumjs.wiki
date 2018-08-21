@@ -61,7 +61,17 @@ The controller object most useful methods and properties are:
 
 - **{customMethod}()**. Custom methods can also be added directly to the controller: `ir.controller(name).customMethod = function(param){...}` can be defined at any time (even if controller is not configured yet).The function has the `this` object assigned to the related controller object and it can be invoked either by using {{customMethod('hi')}} or directly in javascript code. Depending of your javascript style, you may want to add functions this way or by using the extend() method. The name of the function cannot be any, except the non-REST controller methods.
 
-## Important note
+## Important note 2
+
+Most of the built-in methods in the controller returns a Promise<Controller>
+
+```javascript
+function refresh(name){
+  ir.controller(name).update(controller=>alert(controller.isReady))
+}
+```
+
+## Important note 2
 
 When developing an application, one controller can be called several times. Instead or repeating ir.controller(name)... you can alias
 the controller inside a module or a IIFE function.
@@ -219,7 +229,7 @@ Override an existing method (delete in the backend) with your own functionality
   ir.controller('friend').secureDelete=function(){
     let ok=confirm('Are you sure')
     if(ok){
-      this.delete().then (alert('deleted successfully'))
+      this.delete().then (controller=>alert('deleted successfully'))
     }
   }
 </script>
@@ -238,7 +248,7 @@ Note that the default REST call is still available by using `_delete()`.
   ir.controller('friend').delete=function(){
     let ok=confirm('Are you sure')
     if(ok){
-      this._delete().then (alert('deleted successfully'))
+      this._delete().then (controller=>alert('deleted successfully'))
     }
   }
 </script>

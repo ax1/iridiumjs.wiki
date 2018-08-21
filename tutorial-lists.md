@@ -54,9 +54,9 @@ Override the read() REST parameter in the controller. Note the `_read()` in the 
 ir.controller('cars-filters1').configure([{"vendor":"bmw","model":"M3"},{"vendor":"audi","model":"A5"}], null, {
   read(){
     this._read().then(
-      function(){
-        ir.controller('cars-filters1').model._obj.unshift({"vendor":"none","model":""})
-        ir.controller('cars-filters1').paint()
+      function(controller){
+        controller.model._obj.unshift({"vendor":"none","model":""})
+        controller.paint()
       }
     )
   }

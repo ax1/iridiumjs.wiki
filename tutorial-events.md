@@ -99,8 +99,8 @@ But, what happens if we want to update favorites directly in the server?. Let's 
       favorites.set(name, favorites.get(name)+1);
       //now update favorites in the server
       ir.controller("favorites").update().then(
-       function(){alert("updated");},
-       function(){alert("server could not update favorites");}
+       function(controller){alert("updated");},
+       function(controller){alert("server could not update favorites");}
       );
      }
 ```
