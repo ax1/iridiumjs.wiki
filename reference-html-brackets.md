@@ -8,6 +8,8 @@ Execute methods.
 
 This notation can be inserted inside the html and in the tags properties as well. Resolution of the real javascript object is performed when the template is inited.
 
+> Note: a different set of separators can be used, by setting them before initializing the library. Example: you can use `<%%>` `${}` ow whatever. See [tutorial-advanced.md]
+
 ### Syntax:
 
 | nomenclature|         description   	|
