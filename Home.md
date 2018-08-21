@@ -8,6 +8,7 @@ Do not use server technologies to render html data (PHP, JSF, GWT, CGI (sic)...)
 
 The library use the existing html tags and some HTML5 `data-*` attributes to create dynamic pages. No coffeescript, no typescript, no npm, bower, grunt, gulp, etc is needed (but it is also welcome). Learning curve?, with some basic knowledge of html, css, javascript, and REST, **learning ALL the features takes one day**.
 
+Bonus: zero dependencies!
 
 This Javascript library is strongly oriented to these concepts:
 
