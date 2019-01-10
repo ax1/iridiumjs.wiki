@@ -20,7 +20,7 @@ This attribute is very useful to know the model element that triggers a call.
 </div>
 <script>
   ir.controller('cars').firstCar = function(el) {
-    if (this.model.indexOf(el) === ) return 'best-car'
+    if (this.model.indexOf(el) ===0 ) return 'best-car'
     else return ''
   }
 </script>
