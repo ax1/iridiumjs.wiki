@@ -10,7 +10,8 @@ Data-provider should be:
 
 1. a relative url address, the result of a GET request to this address should be in json format. Absolute urls to external services are not allowed for security reasons.`services/cars/1177`
 2. the localStorage and sessionStorage javascript variables (emulating a url service). Really useful for local preferences, local persistency, or for offline tasks.`localStorage/cars/1177` or `sessionStorage/cars/1177`
-3. a json representation of an object (instead of calling an external url ,an object or array with the data can be provided).`'["milk","bread","jam"]'`
+3. a JSON representation of an object (instead of calling an external url ,an object or array with the data can be provided).`'["milk","bread","jam"]'`
+4. a global variable in the window scope. The quickest but also the dirtiest way to feed a template. Example: '$myVar', where window.myVar is an existing variable.
 
 Data-model can be dynamically configured when loading the template by using {{}} notation.
 
@@ -23,6 +24,15 @@ Important: if you prefer to configure controller by using javascript instead of 
 
 ### Examples:
 
+```html
+<!-- Useful in development stages or when using other frameworks-->
+<div data-model="user" data-provider="$user">
+  <p>name: {{name}}</p>
+</div>
+<script>
+  window.user = { name: 'Jason', height: 175 }
+</script>
+```
 
 ```html
 
