@@ -32,6 +32,7 @@ This notation can be inserted inside the html and in the tags properties as well
 |{{$queryString:p1}}|         get data from queryString (?p1=33)
 |{{$sessionStorage:p1}}|      get data from sessionStorage
 |{{$localStorage:p1}}|        get data from locaStorage
+|{{$p1}}|                     get data (copy) from window global variable (window.p1)
 |<input value="{{p1}}"|       In forms, the property to bind with the model, and therefore, changes in that element will be automatically updated in the page
 
 
