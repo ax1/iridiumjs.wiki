@@ -32,7 +32,7 @@ This Javascript library is strongly oriented to these concepts:
 JUST insert into your html page the location of the latest iridium version.
 
 ```html
-<script src="http://angelrego.github.io/iridiumjs/versions/iridium-latest.min.js"></script>
+<script src="http://ax1.github.io/iridiumjs/versions/iridium-latest.min.js"></script>
 ```
 or, download the iridium javascript file to your local project folder.
 
