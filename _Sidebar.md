@@ -46,3 +46,5 @@
   * [queryString](reference-js-queryString)
   * [run](reference-js-run)  
   * [session](reference-js-session)
+  * [log](reference-js-log)
+
