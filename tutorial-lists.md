@@ -2,11 +2,11 @@
 
 A list is defined the same way as with objects. The library already knows that the model is a list and repeat the template as many times as required.
 
-'''html
+```html
 <li data-model='books' data-provider='["haskell.pdf","clojure.pdf","elixir.pdf"]'>
   <ul>{{0}}</ul>
 </li>
-'''
+```
 
 When the model data is a list of items, we could perform some actions related only to lists. We could filter the content, sort the list, or even add a default item that is not in the model.
 
@@ -14,12 +14,12 @@ When the model data is a list of items, we could perform some actions related on
 
 When the model is an array of complex objects, the template can be split into a set of templates, each having its own provider. The main advantage is that whenever the object is edited, only that resource is updated.
 
-'''html
-<!--Web service GET /params and GET/PUT /params/$id -->
-  <div data-model="my-params" data-provider="params">
-    <div data-model="my-params-{{0}}" data-provider="params/{{0}}">{{value}} at {{timestamp}}</div>
-  </div>
-'''
+```html
+<!--Web services GET /params and GET/PUT /params/$id -->
+<div data-model="my-params" data-provider="params">
+  <div data-model="my-params-{{0}}" data-provider="params/{{0}}">{{value}} at {{timestamp}}</div>
+</div>
+```
 
 ## Filter and sort data
 
