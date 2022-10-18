@@ -10,6 +10,17 @@ A list is defined the same way as with objects. The library already knows that t
 
 When the model data is a list of items, we could perform some actions related only to lists. We could filter the content, sort the list, or even add a default item that is not in the model.
 
+## Nested models in a list of complex objects
+
+When the model is an array of complex objects, the template can be split into a set of templates, each having its own provider. The main advantage is that whenever the object is edited, only that resource is updated.
+
+'''html
+<!--Web service GET /params and GET/PUT /params/$id -->
+  <div data-model="my-params" data-provider="params">
+    <div data-model="my-params-{{0}}" data-provider="params/{{0}}">{{value}} at {{timestamp}}</div>
+  </div>
+'''
+
 ## Filter and sort data
 
 just create a function appended to the controller. In the template, add the function name to the data-options tag. That function has the array as parameter and it should return the new array.
