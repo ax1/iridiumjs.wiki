@@ -2,11 +2,11 @@
 
 A list is defined the same way as with objects. The library already knows that the model is a list and repeat the template as many times as required.
 
-```html
+'''html
 <li data-model='books' data-provider='["haskell.pdf","clojure.pdf","elixir.pdf"]'>
   <ul>{{0}}</ul>
 </li>
-```
+'''
 
 When the model data is a list of items, we could perform some actions related only to lists. We could filter the content, sort the list, or even add a default item that is not in the model.
 
