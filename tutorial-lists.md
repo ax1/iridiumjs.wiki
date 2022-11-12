@@ -20,6 +20,16 @@ When the model is an array of complex objects, the template can be split into a 
   <div data-model="my-params-{{0}}" data-provider="params/{{0}}">{{value}} at {{timestamp}}</div>
 </div>
 ```
+Nested models can also have custom methods. Declare them with the skeleton name. The functions will be attached later when creating the array elements.
+
+```html
+<div data-model="my-params" data-provider="params">
+  <div data-model="my-params-{{0}}" data-provider="params/{{0}}">{{value|trim}} at {{timestamp}}</div>
+</div>
+<script>
+  ir.controller('my-params-{{0}}').extend({ format:function(el) { return el.trim() })
+</script>
+```
 
 ## Filter and sort data
 
