@@ -31,6 +31,41 @@ Nested models can also have custom methods. Declare them with the skeleton name.
 </script>
 ```
 
+The items to retrieve from an array provider **should be always of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` instead of object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, because the nested template is much cleaner compared on returning an object with objects inside. The following example shows how to implement the template in case no translation to array is possible.
+- option 0: transform int array (just for demonstration purposes that it is much cleaner).
+- option 1: use a section tag where one of the items is the key (this is needed because using an external scope would not work because the key is dynamic and the call to that scope is done inside another template).
+- option 2: use a pipe function to detect the key based on the controller name.
+- option 3: use plain Javascript to retrieve all the items and generate the nodes programmatically because this solution would be easier to understand than having a bloated template.
+
+Option 0, using array:
+```html
+<div data-model="home-params" data-provider="params">
+  <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{key}}: {{value}}</div>
+</div>
+```
+Option 1: using an intermediate node in the skeleton
+```html
+<div data-model="home-params" data-provider="params">
+  <div>
+    <div style="display:hidden">{{0}}
+    <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{getKey}}: {{value}}</div>
+  </div>
+<div>  
+<script>
+  ir.controller("home-params-item-{{0}}").extend({getKey(el) {..go to upper node and get key}})
+</script>
+```
+
+Option 2: using the model name to extract the key:
+```html
+<div data-model="home-params" data-provider="params">
+    <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{value|key}}: {{value}}</div>
+  </div>
+  <script>
+    ir.controller("home-params-item-{{0}}").extend({key(el) { return this.name.replace('home-params-item-', '') }})
+  </script>
+```
+
 ## Filter and sort data
 
 just create a function appended to the controller. In the template, add the function name to the data-options tag. That function has the array as parameter and it should return the new array.
