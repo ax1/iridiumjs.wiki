@@ -35,7 +35,7 @@ Nested models can also have custom methods. Declare them with the skeleton name.
 
 Problem: calling to array template retrieves the list of IDs, but calling each object later does not contain the ID, so it must be guessed from parent call. 
 
-Recommendation: the items to retrieve from an array provider **should be always of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` instead of object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, **because the nested template will be much cleaner** compared on returning an object with objects inside but not having the key as property. See examples at [[advanced-arrays|tutorial-advanced#dealing-with-object-like-arrays]]
+Recommendation: the items to retrieve from an array provider **should be always either of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` **or Object with the identifier inside** (as RESTful resources does) `{ id_1:{ id, val1, val2 }, id_2:{ id, val1, val2 },...}` instead of partial Object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, **because the nested template will be much cleaner** compared on returning an object with objects inside but not having the key as property. See examples at [[advanced-arrays|tutorial-advanced#dealing-with-object-like-arrays]]
 
 ## Filter and sort data
 
