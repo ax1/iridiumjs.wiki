@@ -6,7 +6,7 @@
 - [Routing](tutorial-routing)
 - [MVC](tutorial-mvc)
 - [Events](tutorial-events)
-- [Lists, sort, filter](tutorial-lists)
+- [Arrays, sort, filter](tutorial-lists)
 - [Security](tutorial-security)
 - [Internationalization](tutorial-i18n)
 - [Demo](tutorial-demo)
