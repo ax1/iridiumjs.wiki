@@ -81,8 +81,11 @@ ES6 or ESM modules are implemented by major browsers. Since the modules dependen
 The `<script type="module">` can be used to encapsulate variables (as a replacement of IIFE functions). But if code is inserted in subpages, the export and import keywords would collide if the subpage is loaded multiple times. If using current build systems like Webpack, a file with all the dependencies is generated, and it could be loaded in the index page, so when a subpage is requested, the code is already available as a module. But to maximize the dynamic loading of pages provided by Iridium, you should either use traditional script tags (type is not "module") or wait for browsers to implement dynamic [import()](https://github.com/tc39/proposal-dynamic-import) feature.
 
 ## Dealing with object-like arrays
+Problem: calling to array template retrieves the list of IDs, but calling each object later does not contain the ID, so it must be guessed from parent call. 
 
-The objects to retrieve from an array provider **should be always of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` instead of object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, because the nested template is much cleaner compared on returning an object with objects inside. The following example shows how to implement the template in case no translation to array is possible.
+Recommendation: the items to retrieve from an array provider **should be always either of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` **or Object with the identifier inside** (as RESTful resources does) `{ id_1:{ id, val1, val2 }, id_2:{ id, val1, val2 },...}` instead of partial Object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, **because the nested template will be much cleaner** compared on returning an object with objects inside but not having the key as property.
+
+ The following examples shows how to implement the template in case no translation to array is possible:
 - option 0: transform int array (just for demonstration purposes that it is much cleaner).
 - option 1: use a section tag where one of the items is the key (this is needed because using an external scope would not work because the key is dynamic and the call to that scope is done inside another template).
 - option 2: use a pipe function to detect the key based on the controller name.
