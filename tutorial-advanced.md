@@ -80,7 +80,7 @@ ES6 or ESM modules are implemented by major browsers. Since the modules dependen
 
 The `<script type="module">` can be used to encapsulate variables (as a replacement of IIFE functions). But if code is inserted in subpages, the export and import keywords would collide if the subpage is loaded multiple times. If using current build systems like Webpack, a file with all the dependencies is generated, and it could be loaded in the index page, so when a subpage is requested, the code is already available as a module. But to maximize the dynamic loading of pages provided by Iridium, you should either use traditional script tags (type is not "module") or wait for browsers to implement dynamic [import()](https://github.com/tc39/proposal-dynamic-import) feature.
 
-## Dealing with arrays when the model is an Object {a:{},b:{}} instead of Array[{a},{b}]
+## Dealing with object-like arrays
 
 The objects to retrieve from an array provider **should be always of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` instead of object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, because the nested template is much cleaner compared on returning an object with objects inside. The following example shows how to implement the template in case no translation to array is possible.
 - option 0: transform int array (just for demonstration purposes that it is much cleaner).
