@@ -79,3 +79,41 @@ This is really useful when the variable to be displayed must be post-processed, 
 ES6 or ESM modules are implemented by major browsers. Since the modules dependencies are *statically* guessed when loading the module (and not in runtime), the ESM dependencies are loaded once (even if a dependency is requested many times). This is a nice feature for build tools because the build file contain only the features that will be requested (tree shaking), but it is not suitable in cases where the web app loads scripts (and pages with scripts) in runtime.
 
 The `<script type="module">` can be used to encapsulate variables (as a replacement of IIFE functions). But if code is inserted in subpages, the export and import keywords would collide if the subpage is loaded multiple times. If using current build systems like Webpack, a file with all the dependencies is generated, and it could be loaded in the index page, so when a subpage is requested, the code is already available as a module. But to maximize the dynamic loading of pages provided by Iridium, you should either use traditional script tags (type is not "module") or wait for browsers to implement dynamic [import()](https://github.com/tc39/proposal-dynamic-import) feature.
+
+## Dealing with arrays when the model is an Object {a:{},b:{}} instead of Array[{a},{b}]
+
+The objects to retrieve from an array provider **should be always of type "Array"** `[{ key1, val1, val2 }, { key2, val1, val2 },...]` instead of object `{ k1:{ val1, val2 }, k2:{ val1, val2 },...}`, because the nested template is much cleaner compared on returning an object with objects inside. The following example shows how to implement the template in case no translation to array is possible.
+- option 0: transform int array (just for demonstration purposes that it is much cleaner).
+- option 1: use a section tag where one of the items is the key (this is needed because using an external scope would not work because the key is dynamic and the call to that scope is done inside another template).
+- option 2: use a pipe function to detect the key based on the controller name.
+- option 3: use plain Javascript to retrieve all the items and generate the nodes programmatically because this solution would be easier to understand than having a bloated template.
+
+Option 0, using array:
+```html
+<div data-model="home-params" data-provider="params">
+  <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{key}}: {{value}}</div>
+</div>
+```
+Option 1: using an intermediate node in the skeleton
+```html
+<div data-model="home-params" data-provider="params">
+  <div>
+    <div style="display:hidden">{{0}}
+    <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{getKey}}: {{value}}</div>
+  </div>
+<div>  
+<script>
+  ir.controller("home-params-item-{{0}}").extend({getKey(el) {..go to upper node and get key}})
+</script>
+```
+
+Option 2: using the model name to extract the key:
+```html
+<div data-model="home-params" data-provider="params">
+    <div data-model="home-params-item-{{0}}" data-provider="params/{{0}}">{{value|key}}: {{value}}</div>
+  </div>
+  <script>
+    ir.controller("home-params-item-{{0}}").extend({key(el) { return this.name.replace('home-params-item-', '') }})
+  </script>
+```
+
