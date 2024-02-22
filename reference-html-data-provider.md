@@ -75,6 +75,8 @@ Important: if you prefer to configure controller by using javascript instead of 
  For instance, get the available travel discounts for a user.
  That info is not available as a rest service, and therefore
  the server creates a custom page for that user.
+ IMPORTANT: Note the double quotes in the items. Otherwise,
+ the provider cannot be parsed into an object/array.
 -->
 <div data-model="discounts" data-provider='["10000 flight points","10 free local flights", "A weekend in Panama for free"]'>
   <p>{{0}} <button onclick="useDiscount">I want it</button></p>
