@@ -46,7 +46,7 @@ just create a function appended to the controller. In the template, add the func
   <ul>{{0}}</ul>
 </li>
 <script>
-ir.controller('books').filter=function(arr){return arr.filter(el=>el.contains('.pdf'))}
+ir.controller('books').filter=function(arr){return arr.filter(el=>el.includes('.pdf'))}
 ir.controller('books').sort=function(arr){return arr.sort()}
 </script>
 ```
