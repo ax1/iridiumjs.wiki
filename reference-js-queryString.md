@@ -8,7 +8,7 @@ Typically the queryString can be retrieved by using `window.location.search` but
 
 **key**: {String} [optional] the parameter key to look for
 
-**return:** {String} If no key, return the full queryString. If key, return the param *value*, if key not found return *''*.
+**return:** {String} If no key, return the full queryString. If key, return the param *value*, if key not found return *""*.
 
 ### Examples:
 
